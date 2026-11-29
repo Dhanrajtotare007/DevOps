@@ -107,7 +107,10 @@ kubectl rollout status deployment demo-app
 
 ## the pods will be decrese to 2 again due to the replica setting in new deployment file.
 verify new changes by port forwarding..
-kubectl port-forward svc/demo-service 8080:80
+kubectl port-forward svc/demo-service 8084:80
+and click on webpreview you will see you page.
+or run kubectl get ingress -A 
+or kubectl describe ingress.
   
   
 
