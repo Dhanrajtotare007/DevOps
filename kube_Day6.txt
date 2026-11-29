@@ -86,6 +86,25 @@ kubectl apply -f ingress.yaml
 kubectl get ingress demo-ingress -w
 kubectl port-forward svc/demo-service 8080:80
 
+## now we will be creating out own new html deployment and rollout the changes
+you can create your own index.html and mountnginx.yaml(deployment) files then execute same steps again.
+
+as of now we have index.html already.
+
+Create index.html (Welcome Page)
+
+Create a ConfigMap from index.html
+
+create a ConfigMap from index.html
+
+kubectl create configmap web-content \
+  --from-file=index.html \
+  -n k8s-workshop
+  
+  
+
+
+
 
 
 
