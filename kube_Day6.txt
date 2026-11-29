@@ -1,0 +1,110 @@
+
+## Kubernetes Demo Project
+
+1. Create a new folder and clone git repo
+mkdir demoproject1
+git clone https://github.com/CloudDevOpsHub/K8sDemo.git
+go to the K8sDemo dir 
+cd k8sDemo
+
+2. create a Namespace 
+kubectl create namespace kubeworkshop1
+verify 
+kubectl get namespace
+
+3. select newly created namespace or set current working namespace.
+kubectl config set-context --current --namespace=kubeworkshop1
+
+4.Deploy Secret 
+verify 
+kubectl get secret db-secret -o yaml 
+kubectl get secret 
+
+
+5. Deploy Config Map
+kubectl apply -f ConfigMap.yaml
+verify
+kubectl describe configmap app-config
+kubectl get configmap
+
+6.Deploy a Demo App
+kubectl apply -f defaultnginx.yaml
+kubectl get pods -w
+
+7.Deploy Service 
+kubectl apply -f service.yaml
+kubectl get svc 
+you will see cluster ip only as we configured it only as cluster so thats why we have to do maual port forwarding
+to get it exposed to the external ip
+
+8. Deploy Ingress  for Public Access with URL
+kubectl apply -f GCPingress.yaml
+consider it  PORD FORword :-   kubectl port-forward svc/demo-service 8084:80
+after running this command keep it running dont press cltr + c , and click on webpreview option at upper right corner
+you will see the nginx servier.
+
+now earlier we were running the 2 replicas and you have to increse it to 5 because of traffice 
+or your manager told you to increase replicas to 5.
+
+so first see the existing pod numbers and deployment name to which we have to increase replicas
+kubectl get pods
+kubectl get deployment
+then 
+kubectl scale deployment demo-app --replicas=5
+
+verify 
+kubectl get pods -w 
+
+
+## how to do rollout..? , in above case old 2 pods will be running on old version and new pods will be running 
+on new version , so we have to make run all pods on new version , with incresing replicas.
+
+## here we need to learn actual rollout, as we dont have anything to  rollout we will only be checking
+the status for rollout...and as we have increased replicas from 2 to 5 the kubernetes shows message
+same as version updation , like we have already raised a issue around it.
+so just checking the status only using command.
+
+kubectl rollout status deployment demo-app
+
+EO -deployment "demo-app" successfully rolled out
+
+## if you want to see logs for the application 
+
+kubectl logs -l app=demo -f 
+logs	    Retrieves logs from containers running inside Pods
+-l	        Specifies a label selector
+app=demo	Selects Pods having the label app=demo
+-f	        Follow mode; continuously streams new logs
+
+
+## Enter inside a running application container and execute Linux commands.you can specify container name
+by -c container-name
+kubectl exec -it deploy/demo-app -- bash 
+
+## this one is the same we did with gcpingress above but need to go deeper
+kubectl apply -f ingress.yaml
+kubectl get ingress demo-ingress -w
+kubectl port-forward svc/demo-service 8080:80
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+IQ. one kind is running i.e. pod or deployment something is running and you want to see the .yaml code ,
+ how would you do that?
+ans:- we can do this through UI 
+or run command 
+kubectl get secret db-secret -o yaml 
+
+

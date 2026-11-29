@@ -17,7 +17,8 @@ also in the docker we have capabilities to run the kubernetes clusters as well.
  click on gordon you will see diffn UI options - explore it
  on you shell or cmd type docker ai 
  and gordons cli will be open 
- give prompt to creat a containirize application , creat a dockfile for a application , build image, creat container, run container, on port local host 9090
+ give prompt to creat a containirize application , creat a dockfile for a application , build image, creat container, 
+ run container, on port local host 9090
  and verify.
  it will do and you can verify it on published port.
  
