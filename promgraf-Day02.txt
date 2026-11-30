@@ -1,0 +1,48 @@
+
+Q. Explain Prometheus and Grafana monitoring architecture..?
+
+Prometheus and Grafana follow a metrics-based monitoring architecture.
+First, exporters and application endpoints expose metrics from infrastructure, 
+Kubernetes nodes, and applications.
+Prometheus periodically scrapes these metrics using HTTP requests and stores them in its time-series database.
+Grafana is integrated with Prometheus as a data source.
+It uses PromQL queries to retrieve metrics and visualize them through dashboards.
+For alerting, Prometheus evaluates predefined alerting rules and sends alerts to Alertmanager, 
+which manages notifications through email, Slack, and other integrations.
+In Kubernetes, Prometheus Operator automates 
+Prometheus configuration and management using resources such as ServiceMonitor and PrometheusRule.
+diagram at 7:51 
+
+## Grafana UI ##
+
+Grafana :- home page of the grafana , it shows firing alerts shows any alert scheduled, blogs- blogs shows blogs
+ written about grafana.
+ 
+ Starred :- you can add anything here like adding favourite.
+ 
+ Dashboard:-  so many dfault dashboards like node, cluster, networking , workload, pods, kubelet, controll manager,
+ 
+ Connections :- in the connection you will see two things , alertmanager , prometheus, copy url the same was shows 
+    when we run kubectl get pods -n monitor, then there is a operator pod running which mangae all stackes (idealy 5)
+	in the prometheus.
+	into the connectio we can click new connection and integrate many tool for data i.e. cloudwatch , azure , mysql.
+	etc and can visualize data using grafana.
+	we will get a link for these kind of app and also have to do authentication using some creadentials then
+	we can create new connection.
+	
+	- bydefault scraping interval is 30s
+	- query timeout - default timeout is 60s, it means if it does not get data within 60s it will show error.
+	
+	
+	## explore ##
+	in the explore  you can search anything in the metrics like network and you will get predfined queries which you can run
+	and you will get the info. you can add your own promql queries
+    and you will get full metrics based on what you selected to explore , copy the metrics and create a new
+	dashboard , edit it and paste the url you will get the new dashboard for it.
+	
+	## how to create dashboard - automation##
+	 go to the grafana templates https://grafana.com/grafana/dashboards
+	 search the dashboard template i.e. kubernetes-cluster they you can download json file of it , or copy id 
+	 or url , 
+	 not on grafana tool create a new dashboard - import dashboard - and paste link, id or jsonfile and set 
+	 name and data resource and your dashboard will be set....
