@@ -111,6 +111,27 @@ kubectl port-forward svc/demo-service 8084:80
 and click on webpreview you will see you page.
 or run kubectl get ingress -A 
 or kubectl describe ingress.
+
+## kubectl get pods -o wide - hows more info about pods like on which node its running etc.
+
+### kubecernetes troubleshoot ##
+
+# statrt with kubectl get pods - check the current status of all pods.
+# if pod is pending run kubectl describe pod <podname> to idendify scheduleding and  resources issue.
+# check cluster resources - verify CPU, memory and Resource Quota limit if the pod is not getting scheduled.
+# check pod logs - use kubectl logs <pod-name> to identify application-level errors.
+# check previouse logs - if the container restarted, use kubectl logs <pod-name> --previouse.
+# Investigate ImagePullBackOff  - Verify the image name , image tag and registry credentials.
+# fix CrashLoopBackOff - Review logs, startup command, Dockerfile, and application errors.
+# Verify Readiness and liveness probes - Incorrect probe configuration can keep pods unhealthy or restarting.
+# check Node Assignment - use kubectl get pods -o wide to confirm the pod is scheduled on a node and detect 
+  scheduler/kubelet issues.
+# verify Service connectivity - Use kubectl describe service <service-name> to confirm endpoints , selectors 
+  and pod labels are correctly cofigured.
+
+  
+
+
   
   
 

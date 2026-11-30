@@ -1,0 +1,244 @@
+## Q.1 why monitoring is required
+
+# problems  
+- if server goes down logs deleted automatically.
+- if there is a big environment difficulty to check logs in all servers manually.
+ - Attackers are smart whatever they want to do they did and they will remove logs too.
+- if we keep old logs in server we need big machine or machine will slow, 
+# a server can contain a lot of log files, from system logs to the application logs. 
+ during debugging , it is important to have log files at hand. 
+this means in the default case, you need to give access to the server to an individual who wants to 
+debug and thats not possible or a good aproch. 
+
+ interview ready answer -Monitoring is required in DevOps to continuously track the health, availability, and performance of
+ applications and infrastructure.
+
+In a production environment, applications run across multiple servers, containers, and Kubernetes clusters. 
+Manually checking every component is not practical.
+
+Monitoring helps us identify issues such as high CPU and memory utilization, application downtime, increased 
+response time, and resource exhaustion.
+
+It also helps us detect potential problems early through alerts, troubleshoot incidents, optimize resource 
+utilization, and maintain application availability.
+
+For example, if CPU utilization of a Kubernetes pod exceeds a predefined threshold, Prometheus can detect 
+the condition, and an alert can notify the DevOps team so that appropriate action can be taken.
+
+We commonly use tools like Prometheus for metrics collection, Grafana for visualization, and Alertmanager 
+for alert management.
+
+Ultimately, monitoring helps us maintain system reliability, performance, and availability while minimizing
+ downtime.
+ 
+ 
+ Q. types of monitoring to remember only.
+Infrastructure Monitoring – CPU, RAM, disk, servers.
+Application Monitoring (APM) – API response time, errors, application performance.
+Container Monitoring – Docker containers, Kubernetes pods, nodes.
+Network Monitoring – Bandwidth, latency, packet loss, connectivity.
+Log Monitoring – Application logs, system logs, error logs.
+Database Monitoring – Query performance, connections, database health.
+Cloud Monitoring – AWS, Azure, GCP resources and services.
+Security Monitoring – Unauthorized access, suspicious activities, security threats.
+ 
+ 
+ 
+ ## Q. what is infrastructure monitoring 
+ Infrastructure monitoring is the continuous process of monitoring the health, performance, availability, 
+ and resource utilization of IT infrastructure components such as servers, virtual machines, storage, and networks.
+
+It helps us track important metrics such as CPU utilization, memory usage, disk space,
+ network traffic, and server availability.
+
+In DevOps, we commonly use tools like Prometheus, Grafana, and Node Exporter for infrastructure monitoring.
+
+For example, if a Linux server's CPU utilization exceeds 85%, Prometheus can detect 
+this condition and trigger an alert through Alertmanager.
+
+This allows the DevOps team to identify potential issues early, troubleshoot
+ infrastructure problems, prevent downtime, and maintain application reliability.
+ 
+ 
+ 1. Agent-based infrastructure monitoring
+Definition: Agent-based monitoring is an approach in which we install 
+a small software component called an agent on the target server or machine 
+to collect its infrastructure metrics and send them to a monitoring system.
+
+2.Agentless infrastructure monitoring
+Definition: Agentless monitoring is an approach in which we monitor servers 
+and infrastructure without installing a dedicated monitoring agent on each target machine.
+
+Q: What is Application Monitoring?
+Application monitoring is an ongoing process of continuously tracking an application's performance, availability, and their impact on the end-user experience.
+An application monitoring system tracks hardware resource utilization, SLA (Service Level Agreement) compliance, platform performance, and user response times.
+Some of the important metrics and information that DevOps engineers monitor include:
+-Server diagnostics:** CPU, memory, disk utilization, and server health.
+-Error logs:** Application errors, exceptions, and failure events.
+-Network traffic:** Incoming and outgoing traffic, latency, and packet loss.
+-Historical statistics:** Past performance data and resource utilization trends.
+-Failure diagnostics:** Information used to identify the root causes of application failures.
+
+Q. what is Network Monitoring..?
+Network monitoring is the process of continuously monitoring the health, availability,
+and performance of network components such as routers, switches, firewalls, and network servers.
+Network monitoring systems track important parameters such as bandwidth utilization,
+network latency, packet loss, uptime, and network traffic.
+These monitoring tools perform periodic health checks and 
+collect network performance data to help engineers identify potential issues, bottlenecks, 
+and failing network components before they affect application performance or the end-user experience.
+
+
+Q. what is server monitoring..?
+Server monitoring is the process of continuously monitoring a server's health, availability, 
+performance, and system resource utilization.
+It involves tracking important server resources and parameters such as CPU usage, 
+memory consumption, disk usage, disk I/O, network utilization, running processes, and system services.
+Server monitoring helps DevOps and system administrators understand how server resources are being utilized. 
+This information helps with capacity planning, performance optimization, 
+troubleshooting, and maintaining server availability to provide a better end-user experience.
+Server monitoring provides insights into the operating system and underlying infrastructure. 
+When combined with application and network monitoring data, 
+it gives engineers a comprehensive understanding of the overall system's health and performance.
+
+
+#Q. What is Helm..?
+Helm is a package manager for Kubernetes, similar to APT for Debian/Ubuntu and YUM/DNF for Linux-based systems.
+It simplifies the deployment and management of Kubernetes applications using a packaging mechanism 
+called **Helm Charts**.
+A Helm Chart is a collection of files that defines, configures, 
+and manages Kubernetes resources required to deploy an application.
+
+Using Helm, we can:
+- Install Kubernetes applications.
+- Upgrade existing applications.
+- Roll back to previous releases.
+- Manage application configurations.
+- Uninstall applications.
+
+Helm is a graduated CNCF (Cloud Native Computing Foundation) project maintained by the Helm open-source community.
+Helm Charts can be shared through chart repositories and platforms such as Artifact Hub.
+hese charts are available for various applications, including web servers, databases, CI/CD tools, monitoring systems, security tools, and other Kubernetes applications.
+to install helm, start by downloading the last version, unpack it and move "helm" binary to "usr/local/bin/helm
+
+
+## Comman actions for Helm
+- helm search :- search for chart
+- helm pull :- download a chart to your local directory to view.
+- helm install :- upload the chart to kubernetes.
+- helm list :- list release of charts.
+- helm version :- version 
+
+helm gets its charts from artifacthub.
+## kubernetes-prometheus-grafana terms ##
+1. Kube State Metrics (KSM)
+Kube State Metrics is a Kubernetes add-on that generates metrics about the state of Kubernetes objects.
+
+It collects information about Kubernetes resources such as:
+- Pods
+- Deployments
+- Nodes
+- ReplicaSets
+- Jobs
+- Persistent Volumes
+- StatefulSets
+Example:
+
+Suppose you have a Deployment with 3 desired replicas, but only 2 replicas are running.
+
+Kube State Metrics exposes information that helps Prometheus identify this mismatch.
+
+Example metrics:
+- kube_pod_status_phase
+- kube_deployment_spec_replicas
+- kube_deployment_status_replicas_available
+- kube_node_status_condition
+It tells us about the desired and current state of Kubernetes objects.
+
+
+2. Node Exporter
+Node Exporter is a Prometheus exporter that collects hardware and operating-system-level metrics from Linux machines.
+
+It monitors:
+- CPU utilization
+- Memory utilization
+- Disk usage
+- Disk I/O
+- Network traffic
+- System load
+Example metrics:
+- node_cpu_seconds_total
+- node_memory_MemAvailable_bytes
+- node_filesystem_avail_bytes
+- node_network_receive_bytes_total
+For Kubernetes, Node Exporter is commonly deployed as a DaemonSet so that it runs on each Linux node.
+
+3. Pull Metrics (Pull-based monitoring)
+Prometheus primarily follows a pull-based monitoring approach.
+
+Pull means Prometheus periodically requests metrics from exporters or 
+monitoring targets instead of waiting for them to send metrics.
+
+
+## helm and prograf setup and expose ## 
+
+1. create a cluster. 
+2. Create Isolated Namespace:
+kubectl create namespace monitor
+kubectl get ns
+
+3.Helm code is available on 
+ https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack
+
+4. Add & Update Helm Repo:
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+
+5. Install the Grafana and Promothus
+helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack --namespace monitor
+(this will take 3-4 minutes)
+
+“kube-prometheus-stack” is the name of the release. You can change this if you want.
+“prometheus-community/kube-prometheus-stack” is the name of the chart.
+“monitor” is the name of the namespace where we are going to deploy the operator.
+i choose prograf1
+after installed you will get below command on cli.
+kube-prometheus-stack has been installed. Check its status by running:
+  kubectl --namespace monitor get pods -l "release=prograf1
+  
+  
+
+6.Verify Pods:
+kubectl get pods -n monitor (5 pods running).
+
+6.Retrieve Grafana admin Password:
+Stored in a Kubernetes Secret in the monitor namespace and Base64-decoded using kubectl get secret -n monitor.
+kubectl get secret --namespace monitor -l app.kubernetes.io/component=admin-secret -o 
+jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo  (you will see this commad with prograf installation)
+1yj6KqUt2j9ikfkB6sa8zT0AzckyzEq4Hk8zYvEN
+
+# expose grafana on port (this commad will also get you generated already with installation)
+ export POD_NAME=$(kubectl --namespace monitor get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=prograf1" -oname)
+  kubectl --namespace monitor port-forward $POD_NAME 3000
+  
+  
+  # expose it using load balancer 
+  kubectl expose deployment prograf1 --port=3000 --target-port=3000 --name=grafana --type=LoadBalancer -n monitor
+  kubectl expose deployment prograf1-grafana --port=3000 --target-port=3000 --name=grafana --type=LoadBalancer -n monitor
+  
+  # This command will convert your existing Grafana Service from ClusterIP to 
+  LoadBalancer, allowing GKE to provision an external IP address.
+  
+  kubectl patch svc prograf1-grafana \
+  -n monitor \
+  -p '{"spec":{"type":"LoadBalancer"}}'
+  
+  
+  
+  
+  
+
+
+ 
+ 
+ 
