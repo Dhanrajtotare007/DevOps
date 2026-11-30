@@ -31,7 +31,6 @@ for alert management.
 Ultimately, monitoring helps us maintain system reliability, performance, and availability while minimizing
  downtime.
  
- 
  Q. types of monitoring to remember only.
 Infrastructure Monitoring – CPU, RAM, disk, servers.
 Application Monitoring (APM) – API response time, errors, application performance.
