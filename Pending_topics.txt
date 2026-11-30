@@ -40,7 +40,3 @@ What are the four golden signals?	Latency, traffic, errors and saturation
 What is Prometheus?	Open-source metrics monitoring and alerting system
 What is Grafana?	Metrics visualization and dashboard platform
   
-
-  
-  
-   ouT1EjDQTzqawZQeuEnFe98k40G6Sn2KntX489ROdhanrajtotare009@cloudshell
