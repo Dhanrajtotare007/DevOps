@@ -39,4 +39,8 @@ What is the difference between monitoring and logging?	Metrics show numerical be
 What are the four golden signals?	Latency, traffic, errors and saturation
 What is Prometheus?	Open-source metrics monitoring and alerting system
 What is Grafana?	Metrics visualization and dashboard platform
-  
+
+
+
+bvR32LOQSw6x5i8TokhESwZAUpxMJ50kbXhVg2l9
+  2cOCOmNehOmzWaWeH4tFlDEkaXDhktbvFUw3RG6p
