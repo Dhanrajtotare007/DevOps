@@ -1,0 +1,30 @@
+
+
+in prometheus and grafana import dashboards from https://grafana.com/grafana/dashboards
+import it
+but data does not show...
+if you want data for cpu usage you can edit the panel then copy the board name 
+go to the explore - searchmetrics for the name - similar metrics suggesions will be shown -
+select one - then go down and select random option from the list and .... copy the query 
+of any of them .... and come back to the panel we created on the dashboards edit it and paste the 
+new query we copied here and run the query the data will come....
+
+## you can adjust the location of the panel .... change the syste and formate
+
+
+## then we have threshhold option
+your can set the threshold value for the panel of dashboards
+the base color will be existing but the if when resource crosses the threshol limit 
+color changes to the red color
+
+
+## then you have option Alert
+
+you can set new alert rules from here 
+
+IQ. in your company to triggered the alert or to configure the alert which services you are using..?
+
+ans - if you already said... prometheus-grafana ... your ans should be Alertmanager 
+we can configure it with email, slack and teams as well.
+
+## in aws there is a service called sns simple notification service 

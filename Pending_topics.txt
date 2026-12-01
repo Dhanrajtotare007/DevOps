@@ -42,5 +42,4 @@ What is Grafana?	Metrics visualization and dashboard platform
 
 
 
-bvR32LOQSw6x5i8TokhESwZAUpxMJ50kbXhVg2l9
-  2cOCOmNehOmzWaWeH4tFlDEkaXDhktbvFUw3RG6p
+** need to learn promGram in details.
