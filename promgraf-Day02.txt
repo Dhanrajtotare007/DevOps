@@ -30,12 +30,12 @@ Grafana :- home page of the grafana , it shows firing alerts shows any alert sch
 	we will get a link for these kind of app and also have to do authentication using some creadentials then
 	we can create new connection.
 	
-	- bydefault scraping interval is 30s
-	- query timeout - default timeout is 60s, it means if it does not get data within 60s it will show error.
+	
 	
 	
 	## explore ##
-	in the explore  you can search anything in the metrics like network and you will get predfined queries which you can run
+	in the explore  you can search anything in the metrics like network and you will get predfined queries 
+	which you can run
 	and you will get the info. you can add your own promql queries
     and you will get full metrics based on what you selected to explore , copy the metrics and create a new
 	dashboard , edit it and paste the url you will get the new dashboard for it.
@@ -46,3 +46,7 @@ Grafana :- home page of the grafana , it shows firing alerts shows any alert sch
 	 or url , 
 	 not on grafana tool create a new dashboard - import dashboard - and paste link, id or jsonfile and set 
 	 name and data resource and your dashboard will be set....
+	 
+	 
+	 - bydefault scraping interval is 30s
+	- query timeout - default timeout is 60s, it means if it does not get data within 60s it will show error.
