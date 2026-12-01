@@ -10,7 +10,8 @@
 this means in the default case, you need to give access to the server to an individual who wants to 
 debug and thats not possible or a good aproch. 
 
- interview ready answer -Monitoring is required in DevOps to continuously track the health, availability, and performance of
+ interview ready answer -Monitoring is required in DevOps to continuously track the health, availability, and
+ performance of
  applications and infrastructure.
 
 In a production environment, applications run across multiple servers, containers, and Kubernetes clusters. 
@@ -69,8 +70,10 @@ Definition: Agentless monitoring is an approach in which we monitor servers
 and infrastructure without installing a dedicated monitoring agent on each target machine.
 
 Q: What is Application Monitoring?
-Application monitoring is an ongoing process of continuously tracking an application's performance, availability, and their impact on the end-user experience.
-An application monitoring system tracks hardware resource utilization, SLA (Service Level Agreement) compliance, platform performance, and user response times.
+Application monitoring is an ongoing process of continuously tracking an application's performance, availability, 
+and their impact on the end-user experience.
+An application monitoring system tracks hardware resource utilization, SLA (Service Level Agreement) 
+compliance, platform performance, and user response times.
 Some of the important metrics and information that DevOps engineers monitor include:
 -Server diagnostics:** CPU, memory, disk utilization, and server health.
 -Error logs:** Application errors, exceptions, and failure events.
@@ -117,7 +120,8 @@ Using Helm, we can:
 
 Helm is a graduated CNCF (Cloud Native Computing Foundation) project maintained by the Helm open-source community.
 Helm Charts can be shared through chart repositories and platforms such as Artifact Hub.
-hese charts are available for various applications, including web servers, databases, CI/CD tools, monitoring systems, security tools, and other Kubernetes applications.
+hese charts are available for various applications, including web servers, databases, CI/CD tools,monitoring systems,
+ security tools, and other Kubernetes applications.
 to install helm, start by downloading the last version, unpack it and move "helm" binary to "usr/local/bin/helm
 
 
@@ -211,19 +215,22 @@ kube-prometheus-stack has been installed. Check its status by running:
 kubectl get pods -n monitor (5 pods running).
 
 6.Retrieve Grafana admin Password:
-Stored in a Kubernetes Secret in the monitor namespace and Base64-decoded using kubectl get secret -n monitor.
+Stored in a Kubernetes Secret in the monitor namespace and Base64-decoded using 
+
 kubectl get secret --namespace monitor -l app.kubernetes.io/component=admin-secret -o 
 jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo  (you will see this commad with prograf installation)
 1yj6KqUt2j9ikfkB6sa8zT0AzckyzEq4Hk8zYvEN
 
 # expose grafana on port (this commad will also get you generated already with installation)
- export POD_NAME=$(kubectl --namespace monitor get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=prograf1" -oname)
+ export POD_NAME=$(kubectl --namespace monitor get pod -l "app.kubernetes.io/name=grafana,
+ app.kubernetes.io/instance=prograf1" -oname)
   kubectl --namespace monitor port-forward $POD_NAME 3000
   
   
   # expose it using load balancer 
-  kubectl expose deployment prograf1 --port=3000 --target-port=3000 --name=grafana --type=LoadBalancer -n monitor
   kubectl expose deployment prograf1-grafana --port=3000 --target-port=3000 --name=grafana --type=LoadBalancer -n monitor
+  kubectl expose deployment pro-grafana --port=3000 --target-port=8084 --name=grafana --type=LoadBalancer 
+  -n monitor
   
   # This command will convert your existing Grafana Service from ClusterIP to 
   LoadBalancer, allowing GKE to provision an external IP address.
