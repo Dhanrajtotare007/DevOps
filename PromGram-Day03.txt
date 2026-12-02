@@ -18,9 +18,80 @@ the base color will be existing but the if when resource crosses the threshol li
 color changes to the red color
 
 
+## explore 
+
+kafka :- kafka is a one of the messaging queue system.
+
+
+
+
+## IQ. if a application i.e. kafka is not generating logs , it is build that way , so how will you monitor..?
+---> the requirement again go to the developer stating developer to generate logs or metrics from your application
+if its generating the logs we will fetch with the help of 1. kube-state-exporter 2. node exporeter 
+
+
+## there are types of logging 
+1. info logs - shows basic logging , it will show the erros in short 
+2. debug (debug mode)- this is the detailed log, but by default its disabled 
+we have to enable the debug mode it whever required. from config file you can enable it.
+it shows the logs in details.
+
+## IQ. if the logs are not comming or showing how your will handle it..?
+ans - we will enable the debug mode and replicate the issue and troubleshoot the issue,
+after troublshoot finished we will again disable the debug mode. because it consumes 
+too much space.
+
+##IQ. client says logs have sensetive information , and we dont want to it to go to the logs...
+     how will you handle it..?
+ans :- we can mask it ... in configuration we will do sensetive=true.
+and if you want to disable the logging you can create separate monitoring for logging.
+ ## splunk - is a tool used to separate logging. 
+ 
+
+
+
+
 ## then you have option Alert
 
 you can set new alert rules from here 
+
+there are 3 options here 
+1. Alert Rule:- we can set it like alert at 80% usage, 
+2. Contact Points:- we can add contacts of L1/L2 Teams contact like email, teams, slack etc.
+3.Notification policies:- time..? when notification should go and when not..
+
+here we have options to write alert rule name, define query and alert condition where we can select
+metrics, labels, label filters, then alert conditions, then under evoluation behavior we have
+pending period i.e. 5m ( if the the alert keeps more that 5 min alert triggers, you can select none for)
+immediate  trigger) then we have keep firing (period during which the alert will continue to show up)
+then we can set contact point name , and email, slack, teams etc.
+this happense only in to the prod not dev or qa.
+# there might be separate team for it called NOC team.
+# for the alert we can have option as integration where we can integrate with different channels like
+ email - for email we need smtp server with the help of that it is possible.
+ teams - you can say in my company the notifications was also triggeres on teams as well 
+ , teams integration is done by webhook url , we will creat a teams group and provide the url here and you have to 
+ test it by clicking on test button. if the url is not working after testing you have to contact the respective 
+ team. like microsoft 365 team. they will provide the url.
+ 
+ # Silence - create silence / blackout / 
+ we create silece when there is any plaaned outage or maintainance or patching activity happening.
+ we have to add from and to time ,duration, label,
+ # then we have active notificatios - where all the active notifications are listed.
+ # setting - we can add 3rd party alert tools.
+ # Datasource - you can set data source from here. using endpoint, i.e. mysql.
+ 
+ Administreator activity:- it has 3 options
+ 1.user :- individual user , using administration we can manage user access.
+ 2. Teams:- for teams
+ 3. Service account:- it is api or universal account, used to authenticate with grafana api. 
+ 
+ #authentication :- we can authenticate directly using other tools like git, google etc. like we login using gmai.
+ # advisor :- it shows issues and notification of grafana...its ai... i.e. like plug ins have to download. etc.
+ 
+ 
+ 
+
 
 IQ. in your company to triggered the alert or to configure the alert which services you are using..?
 
@@ -28,3 +99,5 @@ ans - if you already said... prometheus-grafana ... your ans should be Alertmana
 we can configure it with email, slack and teams as well.
 
 ## in aws there is a service called sns simple notification service 
+
+
