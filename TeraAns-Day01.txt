@@ -41,6 +41,18 @@ Ansible prepares the house.
 
 Terraform = Build.
 Ansible = Configure. 
+Build with Terraform configure with ansible.
+
+
+# Terraform Concepts...
+
+1.provider :- plugins that enable Terraform to communicate with cloud platforms,such as aws , azure and gcp
+2.Resource :- The infrastructure components terrafoem creates and manages, such as vm , storage accound, 
+              Ec2 instance and s3 bucker.
+3.variables :- Inpute values that makes Terrafome configuration reusable , flexible and easy to customize.
+4.Outputs   :- Values Terraform displays after deployement, such as public ip address, DNS names or Resource ids. 
+5.  			  
+			  
  
  
 
