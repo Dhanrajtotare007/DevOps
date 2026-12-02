@@ -51,7 +51,33 @@ Build with Terraform configure with ansible.
               Ec2 instance and s3 bucker.
 3.variables :- Inpute values that makes Terrafome configuration reusable , flexible and easy to customize.
 4.Outputs   :- Values Terraform displays after deployement, such as public ip address, DNS names or Resource ids. 
-5.  			  
+5.State File:- A record of your deployed infrastructure that Terraform uses to track and manage resources.
+6.Modules :-   Reusable collection of Terraform configuration files that help organise and standardize infrastructure.
+7.Data Source:- Retrive information about existing cloud resource without creating or modifying them.
+8.Backend :-   Define where the Terraform state file is stored either locally or in a remote location like azure or
+               amazon s3.
+9.Dependency Graph:- Automatically determines the correct order for creating or updating resource. Explicit 
+                      dependencies can also be defined using 'depends_on'.
+10.Plan   :- Preview the infrastructure changes Terrafoem will perform before applying them.
+11. apply :- Execute the planned changes and provisions or updates the infrastructure.
+12. Destroy :- Safely removes all infrastructure resource managed by Terraform from the current configuration.
+13. workspace :- allow you to manage multiple environments, such as Development, Staging and Production, using the 
+                 same Terraform code. 
+
+14. CLI commands:- comman Terraform commands include
+terraform init:-    Initializes the Terraform working directory and downloads required providers and modules.
+terraform validate:-Checks whether Terraform configuration files have valid syntax and configuration.
+terraform fmt:-	    Automatically formats Terraform configuration files into a standard readable format.
+terraform plan:-	Previews the infrastructure changes Terraform will make before applying them.
+terraform apply:-	Creates or updates infrastructure based on Terraform configuration.
+terraform destroy:-	Deletes the infrastructure managed by the current Terraform configuration.
+
+
+
+					
+
+
+				 
 			  
  
  
