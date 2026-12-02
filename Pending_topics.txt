@@ -43,3 +43,15 @@ What is Grafana?	Metrics visualization and dashboard platform
 
 
 ** need to learn promGram in details.
+
+
+
+2. Types of log levels
+Apart from logging categories, applications also classify logs by severity.
+Log level	Meaning	Example
+TRACE	Very detailed execution information	Function execution steps
+DEBUG	Debugging information	Variable values
+INFO	Normal application events	User logged in
+WARN	Potential problem	High memory usage
+ERROR	Something failed	Database connection failed
+FATAL	Critical failure	Application cannot start
