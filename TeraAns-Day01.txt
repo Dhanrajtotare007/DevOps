@@ -1,0 +1,46 @@
+
+
+# in Terraform max 10 commands are there.
+
+# in my company  if we get a requirement to develop a infra or provision the infra with the help of 
+Terraform we are doing it , and after that if the infra is provisioned and if we want any automation or 
+installation activity we are suppose to do it  with the help of ansible.
+
+# IQ.why we cant use Terraform for all these automation activity..?
+--> because it will destroy whole ec2 infra we have already created , it will not just install the software 
+ it will generate the whole infra.
+ 
+ #  Terraform :- create infra
+ #  Ansible :- do automation, do reapetative things or reapeted activities, go inside the server and perform
+   activities.
+   
+ # Q can ansible be used to create infra...?
+--> possible , but not feasible beause , we have to write whole code for it , no doc availabel like Terraform
+   so its not recommended.
+
+# Terraform :-
+Create infrastructure 
+ - server ec2 vms
+ - vpc and networking
+ - storage (s3, EBS)
+ - Load Balancer 
+ - Database
+ - IAM and Security
+ - Other Cloud resources 
+Terraform Build the House.
+
+# Ansible:-
+ - configures infrastructure
+ - Deploy Application
+ - Install Packages
+ - Manage Updates
+ - User Management
+ - Automate Tasks
+ - Ensure Desired State
+Ansible prepares the house.
+
+Terraform = Build.
+Ansible = Configure. 
+ 
+ 
+
