@@ -229,13 +229,13 @@ jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo  (you will s
   
   # expose it using load balancer 
   kubectl expose deployment prograf1-grafana --port=3000 --target-port=3000 --name=grafana --type=LoadBalancer -n monitor
-  kubectl expose deployment pro-grafana --port=3000 --target-port=8084 --name=grafana --type=LoadBalancer 
+  kubectl expose deployment pro-grafana --port=3000 --target-port=3000 --name=grafana --type=LoadBalancer \
   -n monitor
   
   # This command will convert your existing Grafana Service from ClusterIP to 
   LoadBalancer, allowing GKE to provision an external IP address.
   
-  kubectl patch svc prograf1-grafana \
+  kubectl patch svc pro-grafana \
   -n monitor \
   -p '{"spec":{"type":"LoadBalancer"}}'
   
