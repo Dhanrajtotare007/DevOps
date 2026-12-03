@@ -160,7 +160,43 @@ AWS experience: The new AWS experience
 IAM user id -740227232971 
 
 
+### Launching first EC2 Via Terrafoem ###
 
+Prerequisites
+Part 1 - download Terraform Installation
+   Terraform CLI / Binary (0.14.19+)
+   steps-
+   go to the https://developer.hashicorp.com/terraform/install 
+   and download windows binary file 
+   create bin folder at c driver
+   copy paste the binary file
+   unzip it
+   open and copy terraform file from it
+   paste in the bin folder itself.
+   go to the cmd 
+   type Terrafoem -v 
+   if version shows the installation is completed.
+   
+   
+Part 2 - aws cli installation ## 
+  now in same cmd type aws
+  if cmd did not recognised the command 
+  then download the aws cli from https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+  download the msi file 
+  
+Part 3:- Should have aws accout or create one.
+Part 4:- aws creadentials, creat a new access key and secrete key.
+Part 5:- configure the aws cli from your terminal aws configure.  
+
+
+## step to create a user via Terraform##
+1. creat a user on aws
+log in as root-Iam users-create a user-add user to a group - if group is not there create one
+2.create access & secrete key
+ click on user - create access key - command line interface - i understand - give description tag name for key
+ - create access key - Download.csv file 
+3. 
+  
 								   
        				
 
