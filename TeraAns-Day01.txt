@@ -209,6 +209,32 @@ log in as root-Iam users-create a user-add user to a group - if group is not the
    4. using cd go to createuser folder.
    5. now run terraform init , it will initialize the providers plugins the provider code will be executed, 
        the provider is aws as per the main.tf file so all the component of aws will be downloaded here.
+   6. now run terraform plan - it will create one more terraform.lock file for saving current configuration
+      so no one should change it and in another terraform.lock it will be saving upcomming changes. 
+      , also you can edit the main.tf file and change it like user name i changed to dhanrajtotare02	  
+   7. now run terraform apply 	  - this will creat a new iam user dhanrajtotare02 in your aws acc.
+   
+   
+   ## main.tf ##
+   terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 3.27"
+    }
+  }
+
+  required_version = ">= 0.14.9"
+}
+
+provider "aws" {
+  profile = "default"
+  region  = "us-west-2"
+}
+
+resource "aws_iam_user" "lb" {
+  name = "Dhanrajtotare02"
+}
   
 								   
        				
