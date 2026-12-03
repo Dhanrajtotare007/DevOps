@@ -195,7 +195,20 @@ log in as root-Iam users-create a user-add user to a group - if group is not the
 2.create access & secrete key
  click on user - create access key - command line interface - i understand - give description tag name for key
  - create access key - Download.csv file 
-3. 
+3. Now go to the cmd 
+  run aws configure 
+  enter access key 
+  enter secrete key
+  press enter 2 times 
+  and your aws configuration is done.
+  
+4. now we will create a ec2 instance using terraform.
+   1. creat a new folder on your local open git bash
+   2. do git clone https://github.com/DevSecOpsG/terraformcode.git  
+   3. all code will be downloaded to the folder
+   4. using cd go to createuser folder.
+   5. now run terraform init , it will initialize the providers plugins the provider code will be executed, 
+       the provider is aws as per the main.tf file so all the component of aws will be downloaded here.
   
 								   
        				

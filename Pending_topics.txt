@@ -55,3 +55,4 @@ INFO	Normal application events	User logged in
 WARN	Potential problem	High memory usage
 ERROR	Something failed	Database connection failed
 FATAL	Critical failure	Application cannot start
+
