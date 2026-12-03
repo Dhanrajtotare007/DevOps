@@ -216,6 +216,7 @@ log in as root-Iam users-create a user-add user to a group - if group is not the
    
    
    ## main.tf ##
+   
    terraform {
   required_providers {
     aws = {
@@ -235,6 +236,41 @@ provider "aws" {
 resource "aws_iam_user" "lb" {
   name = "Dhanrajtotare02"
 }
+
+Explaination:-
+
+terraform {} - Terraform configuration block,defines Terraform settings and dependencies
+aws = Provider local name.
+hashicorp/aws - Official AWS provider maintained by HashiCorp.
+version = "~> 3.27" - This specifies the AWS provider version,
+             The ~> symbol is called the pessimistic version constraint
+			 means:- Allows compatible versions from 3.27.0 up to, but not including, 4.0.0
+required_version = ">= 0.14.9" - specifies the minimum Terraform CLI version required to execute this configuration.
+provider "aws"- It tells Terraform that we are using the AWS provider.
+profile = "default" - tells Terraform to use the AWS CLI profile named default for authentication.
+                      we can configure profiles as per environment and differenciate maintain environment.
+region = "us-west-2" -	specifies the AWS region where Terraform will perform regional operations
+                       Note: IAM is a global AWS service, so the IAM user is not restricted to this region
+resource - Terraform keyword used to create and manage infrastructure
+"aws_iam_user" - This is the resource type
+"lb" - This is the resource's local name inside Terraform.NOT the actual AWS IAM username,change to any.
+name = "Dhanrajtotare02" - This is the actual IAM username that will be created in AWS.
+
+
+# what is the memory of terraform..?
+--> state file is the memory of terraform.
+
+terraform state file and lockfile..?
+The Terraform state file maintains the mapping between Terraform configuration and actual infrastructure resources. 
+The dependency lock file ensures consistent provider versions across environments.
+Terraform also implements state locking to prevent concurrent operations from modifying the same state. 
+This temporary lock is released automatically after the operation completes
+
+					   
+				  
+					  
+					  
+			 
   
 								   
        				
