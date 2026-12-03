@@ -72,6 +72,95 @@ terraform plan:-	Previews the infrastructure changes Terraform will make before 
 terraform apply:-	Creates or updates infrastructure based on Terraform configuration.
 terraform destroy:-	Deletes the infrastructure managed by the current Terraform configuration.
 
+# Genral - Devops tool and there primary and configuration language.
+
+DevOps tool	     Implementation language       Configuration / usage language
+Docker Engine	 Go	                           Dockerfile syntax, YAML for Compose
+Kubernetes	     Go	                           YAML,JSON
+Jenkins	         Java	                       Groovy (Pipeline), XML
+Prometheus	     Primarily Go	               PromQL, YAML
+Grafana	         Go, TypeScript	JSON,          PromQL, SQL and other data-source query languages
+Terraform	     Go	                           HCL, JSON
+Ansible	         Python	                       YAML, Jinja2
+Helm	         Go	                           YAML, Go templates
+Git	             Primarily C	               Shell commands, configuration syntax
+
+SonarQube	     Primarily Java                Quality profiles, configuration, APIs
+Argo CD	         Go (backend),TypeScript (UI)	 YAML, JSON, Kustomize
+Istio	         Primarily Go	                YAML, Kubernetes CRDs
+
+
+# why HCL language...?
+Terraform uses HashiCorp Configuration Language because it is a declarative, 
+human-readable language specifically designed for infrastructure configuration. 
+It allows engineers to define desired infrastructure consistently across different cloud providers.
+- hashicorp need new language that is machine friendly as well as human friendly.
+
+
+
+# Terraform 
+-Terraform has came in 2014
+-Terraform is leading IAC(Infrastructure as code) tool
+-it supports 7897  platforms like gcp, aws and azure.
+
+
+# what is IAC ?
+Infrastructure as code means to 
+manage yout IT infrastructure using configuration files
+(code)
+
+# why lac
+historically, managing infrastructure was a manual process.
+people would physically put servers in place and configure them.
+infrastructure as code (Iac) is and approch to managing data center servers,storage,and networking 
+infrastructure.
+Iac is meant to significanly simplyfiy large-scale configuration and management.
+Iac can improve productivity and reliability because it eliminates manual configuration steps.
+
+# benefits of Iac..?
+
+1.speed :- Iac benefits a comapanies IT architecture and workflow as it uses automation to substantialy 
+            increase the provision speed of the infrastructure development, testing and production.
+2.consistency:- since it is a code, it generates the same result everytime, it provisioned the same result 
+                eveytime, enabling inproved infrastructure consistency at all times.
+3.cost:- one of the main benefit of the Iac is , without a doubt, lowering the cost of infrastructure management.
+         with everything automated and organized engineers save up time and cost which can be wisely invested in 
+         performing other manual tasks and higher-value jobs	
+4.Minimum risk:- Iac allow server configuration that can be documented ,logged, and tracked later for reference.
+                 configuration files will be revieved by a person or policy as a code (sentinel ) for security
+                 leakages.
+5.Everything codified:- the main benefit of the Iac is explicite coding to configure files in use. you can share code
+                       with the team,test them to ensure accuracy,maintain uniformity and update your infrastructure 
+                       into the same Iac.
+6.Version controlled, Integrated:- Since the infrastructure configurations are codified. we can check-in into version
+                                    control like Github and start versioning it.Iac allows you to track and give 
+                                   insight on what , who , when and why anything changed in the process of deployment
+                                   this has more transparency which we lack in traditional infrastructure managemet.
+
+
+
+# Variouse type of tools that cal allow to deploy infrastructure as code 
+1.Terraform - hybrid cloud
+2.Cloud formation - only aws
+3.Ansible - same config again and again.
+4.Saltsack
+5.Chef
+6.puppet
+
+# vm = jump host server
+
+aws.dhanraj03122026
+
+Set up Agent Toolkit for AWS by following instructions:
+https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/refs/heads/main/setup-instructions/setup.md
+
+Your AWS Region is: ap-southeast-2
+AWS experience: The new AWS experience
+
+740227232971
+
+								   
+       				
 
 
 					
