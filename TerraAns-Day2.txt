@@ -17,7 +17,23 @@ terraform init - terraform plan - terraform apply
  scaled as needed without impacting the other tiers.
  
  ## in my company we have set up all these things on remote vm.
-   i.e.  Terraform set-up in to remote. 
+   i.e.  Terraform set-up on jumphost server or basten server. 
+   
+Q. what happense when we execute terraform init, 
+terraform validate, terraform fmt, terraform plan and terraform apply..?
+
+--> When we execute terraform init, Terraform initializes the backend and 
+installs the required provider plugins and modules.
+terraform fmt formats the configuration files according to Terraform's standard conventions.
+terraform validate checks the syntax and internal consistency of the configuration.
+terraform plan compares the desired configuration with the existing infrastructure state and 
+generates an execution plan showing what will be created, modified, or destroyed.
+Finally, terraform apply executes the planned changes using provider plugins that communicate 
+with cloud APIs and updates the Terraform state file.   
+
+# init = Prepare → fmt = Format → validate = Check → plan = Preview → apply = Execute
+# One important concept for your DevOps interviews: Terraform Core decides what needs to 
+change, while provider plugins communicate with AWS APIs to perform the changes.
 
 
 
