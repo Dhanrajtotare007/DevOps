@@ -1,0 +1,93 @@
+
+
+## how to create EC2 instance in aws...?
+go to the terraformcode-ec2 -main.rf
+terraform init - terraform plan - terraform apply
+
+## what is 3 tier architecture..?
+
+3 tier architecture is well established software application architecture that organizes application 
+ into three logical and physical computing tiers 
+ 1. presentation tier or user interface 
+ 2. application tier where data is processed(logics/after login data) 
+ 3. Data tier , where the data is associated with the application is stored and managed.
+ 
+ the chif benefit of the 3 tier architecture is that because each tier runs on its own infrastructure 
+ each tier can be developed simultaneously by a separate development team and can be updated or 
+ scaled as needed without impacting the other tiers.
+ 
+ ## in my company we have set up all these things on remote vm.
+   i.e.  Terraform set-up in to remote. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+VPC :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#vpcs:
+
+Route tables :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#RouteTables:
+
+IAM :- https://us-east-1.console.aws.amazon.com/iam/home?region=us-west-2#
+
+Elastic IP addresses :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#Addresses:
+
+EC2 :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#Home:
+
+Load balancers :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#LoadBalancers:
+
+Target groups :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#TargetGroups:
+
+Auto Scaling groups :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#AutoScalingGroups:
+
+Internet gateways :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#igws:
+
+NAT gateways :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#NatGateways:

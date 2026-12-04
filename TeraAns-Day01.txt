@@ -135,6 +135,7 @@ Iac can improve productivity and reliability because it eliminates manual config
 6.Version controlled, Integrated:- Since the infrastructure configurations are codified. we can check-in into version
                                     control like Github and start versioning it.Iac allows you to track and give 
                                    insight on what , who , when and why anything changed in the process of deployment
+								   
                                    this has more transparency which we lack in traditional infrastructure managemet.
 
 
@@ -265,6 +266,11 @@ The Terraform state file maintains the mapping between Terraform configuration a
 The dependency lock file ensures consistent provider versions across environments.
 Terraform also implements state locking to prevent concurrent operations from modifying the same state. 
 This temporary lock is released automatically after the operation completes
+
+# after creating a iam usr if you dont see it at aws console try changing region.
+# Iam user creation takes only 2 sec but ec2 take 22 sec why..?
+--> heavy resource + confirmation comes after its running , that takes time.
+
 
 					   
 				  
