@@ -1,0 +1,18 @@
+
+aws ec2 describe-images \
+  --image-ids ami-0a4a53369c20b0ccf \
+  --query "Images[*].[ImageId,Name,OwnerId,State]" \
+  --output table \
+  --region us-west-2 \
+  --no-cli-pager
+
+
+
+
+
+|  ami-09b36b21bdba133c7|  ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261203  |  099720109477 |  available  
+
+
+
+
+

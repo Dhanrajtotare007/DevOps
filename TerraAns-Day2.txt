@@ -35,6 +35,65 @@ with cloud APIs and updates the Terraform state file.
 # One important concept for your DevOps interviews: Terraform Core decides what needs to 
 change, while provider plugins communicate with AWS APIs to perform the changes.
 
+## in my company we have created a backend for state file which is on the s3 bucket. which maintain versioning.
+(this is to save state file from accidental delete )
+
+
+diagram  video day 02 of terraform 3rd Dec , 39:03/2:55:10
+
+1.it creates complete 3 tier architecture on aws using terraform
+2.the architecture is devidec in to Networking , Web/application , and Database layers.
+3.the Modules/ Networking module creates the vpc, subnet, rounte table and security Groups
+4.the module/autoscalling module creates the Load Balancer + Autoscalling group + EC2 instances.
+5.EC2 instances are used as the Web/Application layer.
+6.The Auto scalling group keeps the application layer scalable and highly available.
+7. the module/database module creates and AWS RDS MYSQL 8.0 database.
+8. A NAT Gatway allows private resource to access the internet without making them publicaly accessible.
+9.main.tf , variable.tf, outputs.tf and terraform.tf vars are controll how all these modules are connected and 
+   configured
+10. In simple term user-->Load Balancer-->EC2/AutoScalling-->RDS MYSQL and Terraform creates the whole infrastructure
+    Automatically.
+
+
+
+
+## why 3-tier Architecture..?
+i separated the infrastructure into web , application and database layer so each layer can have independent security
+ and scalling
+
+## public vs private subnet
+only the load balancer exposed publically, EC2 and RDS are placed in private subnets to reduce the attack surface.
+
+## why NAT Gateway..?
+private EC2 instance still needs outbond internet access for package installation and updates, so i used 
+NAT Gateway instead of giving them public ips
+
+## Security Group Design 
+ i followed layer security approch the ALB accepts HTTP/HTTPS, EC2 accepts traffic only from the ALB and RDS accepts
+  MYSQL traffic only from the application layer.
+  
+## Auto Scalling 
+Instead manually managing EC2 instance , i used an autoscalling group so instance can automatically increase or 
+decrese based on demand.
+
+## High availability
+i designed the infrastructure across multiple availability zones so failure of one AZ does not bring down the
+complete application.
+
+## Terraform modules 
+i separated networking, autoscalling and database into reusable Terraform modules. this makes the infrastructure
+easier to maintain the reuse.
+
+## Infrastructure as code
+the complete environment can be recreated consistently using Terraform instead of manually creating aws resources.
+
+## Database isolation 
+RDS is not directly accessible from the internet. it stayes in private subnet and is reachable only from the 
+required application security group.
+
+Q. how will you validat the code while creating infra via terraform..?
+--> there is a commad terraform validate
+
 
 
 
