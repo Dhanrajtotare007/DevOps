@@ -107,10 +107,44 @@ Q. how will you validat the code while creating infra via terraform..?
 
 Difference between the commands
 Command	Purpose
-terraform plan	Preview infrastructure changes
-terraform plan -out=tfplan	Preview and save the execution plan
-terraform apply	Generate a new plan and request approval
-terraform apply tfplan	Apply the saved plan
+terraform plan	  Preview infrastructure changes
+terraform plan   -out=tfplan	Preview and save the execution plan
+terraform apply   Generate a new plan and request approval
+terraform apply   tfplan	Apply the saved plan
+
+
+Project 3: E-Commerce Online Shopping Application – Jio Mart
+Service Line/Areas: 3 Tier 40 AWS application / service deployment via Terraform
+
+Role: DevOps IAAC Engineer
+
+Client: Jio Mart
+Project Description
+JioMart is an Indian online grocery delivery service, started as a joint venture between Reliance Retail and Jio Platforms. JioMart delivers grocery and daily essentials from nearby stores.
+Roles and Responsibilities
+1. Involved into the planning to taking the decision to choose multiple AWS services for our application.
+
+2. Operationalize and deployed a application which usase 40 AWS Resources / services via Terraform and manages the infrastructure.
+
+3. Involved in Dev/ops projects to deploy certain infrastructure applications that this client is looking to put into production.
+
+4. Designs, develops, documents, tests, and debugs new and existing configuration management (Terraform) infrastructure as code.
+
+5. Experience with Jenkins, AWS, Terraform and GIT as source control.
+
+6. Documenting operational and security standards.
+
+7. Documenting how a team would use the code snippit to deploy the code.
+
+8. Provide top level support to the dev/ops team and integrate with existing infrastructure.
+
+9. Awareness of Linux/Windows/Networking and how it works to integrate within the cloud environment.
+
+10. Invented better ways to use Jenkins application for CI and CD.
+
+11. Documented the full process of Automation and provided the KT to the QA team to use Jenkins Job.
+
+12. Participated in on call rotation to handle production outage incidents.
 
 
 
