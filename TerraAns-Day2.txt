@@ -95,6 +95,29 @@ Q. how will you validat the code while creating infra via terraform..?
 --> there is a commad terraform validate
 
 
+## if you get below error while executing plan how to trouble shoot it
+│ Error: Your query returned no results. Please change your search criteria and try again.
+│
+│   with module.autoscaling.data.aws_ami.ubuntu,
+│   on modules\autoscaling\main.tf line 15, in data "aws_ami" "ubuntu":
+│   15: data "aws_ami" "ubuntu" {
+
+
+
+
+Difference between the commands
+Command	Purpose
+terraform plan	Preview infrastructure changes
+terraform plan -out=tfplan	Preview and save the execution plan
+terraform apply	Generate a new plan and request approval
+terraform apply tfplan	Apply the saved plan
+
+
+
+
+
+
+
 
 
 
