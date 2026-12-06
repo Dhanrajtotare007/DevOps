@@ -56,3 +56,7 @@ WARN	Potential problem	High memory usage
 ERROR	Something failed	Database connection failed
 FATAL	Critical failure	Application cannot start
 
+
+
+
+3-tier-project complete analysis , and understanding....
