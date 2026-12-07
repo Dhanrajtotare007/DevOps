@@ -189,7 +189,89 @@ Note: The text for issue #5 is partially obscured, and issue #6 is cut off at th
 
 
 
+# Batch-45 – Terraform Practical: Issues & Solutions
 
+### 1. Ubuntu AMI – No Results Found
+
+**Issue:** Terraform cannot find the Ubuntu 18.04 AMI matching the specified name in the selected AWS region.
+
+**Solution:** Replace Ubuntu Bionic 18.04 with Ubuntu 22.04.
+
+```
+values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
+```
+
+### 2. RDS FreeTierRestrictionError
+
+**Issue:** AWS Free Plan does not allow the selected `db.t2.micro` instance size for this account.
+
+**Solution:** Try `db.t3.micro` if supported by your AWS account and region.
+ Otherwise, upgrade the account plan if necessary.
+
+```
+instance_class = "db.t3.micro"
+```
+
+### 3. UnauthorizedOperation – DescribeAvailabilityZones
+
+**Issue:** The IAM user is blocked by an AWS Organizations Service Control 
+Policy (SCP) from accessing Availability Zones.
+
+**Solution:** Ask the AWS Organizations administrator to review the SCP and allow the following permission:
+
+```
+ec2:DescribeAvailabilityZones
+```
+
+### 4. Terraform Provider – Application Control Policy Blocked
+
+**Issue:** Terraform downloaded 32-bit (`windows_386`) provider plugins, 
+but Windows Application Control blocked their execution.
+
+**Solution:**
+
+- Install 64-bit Terraform.
+- Remove the `.terraform` directory.
+- Run `terraform init` again to download compatible 64-bit providers.
+
+```
+terraform init
+```
+
+### 5. Development 32-bit vs Production 64-bit
+
+**Issue:** Different architecture or operating system environments can 
+cause provider compatibility issues when moving the same Terraform code.
+
+**Solution:**
+
+- Use compatible 64-bit Terraform and provider versions in both environments.
+- Verify operating system compatibility.
+- Check architecture and dependencies.
+
+### 6. Terraform Apply Successful – 3 Resources
+
+**Issue:** Terraform successfully created 3 resources.
+
+**Solution:** Verify the created resources in the AWS Management Console.
+
+Useful Terraform commands:
+
+```
+terraform state list
+terraform show
+terraform output
+```
+
+**Note:** The original screenshot cuts off the final solution for 
+issue #6. The Terraform commands above are additional practical verification steps.
+
+---
+
+**Project:** AWS 3-Tier Architecture using Terraform
+
+**Topics Covered:** AWS, Terraform, EC2, RDS, IAM, AMI, Infrastructure as
+ Code (IaC), Provider Compatibility, Troubleshooting.
 
 
 
