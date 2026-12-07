@@ -197,8 +197,7 @@ Note: The text for issue #5 is partially obscured, and issue #6 is cut off at th
 
 **Solution:** Replace Ubuntu Bionic 18.04 with Ubuntu 22.04.
 
-```
-values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
+```values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
 ```
 
 ### 2. RDS FreeTierRestrictionError
@@ -208,8 +207,7 @@ values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
 **Solution:** Try `db.t3.micro` if supported by your AWS account and region.
  Otherwise, upgrade the account plan if necessary.
 
-```
-instance_class = "db.t3.micro"
+```instance_class = "db.t3.micro"
 ```
 
 ### 3. UnauthorizedOperation – DescribeAvailabilityZones
@@ -227,14 +225,9 @@ ec2:DescribeAvailabilityZones
 
 **Issue:** Terraform downloaded 32-bit (`windows_386`) provider plugins, 
 but Windows Application Control blocked their execution.
-
 **Solution:**
-
-- Install 64-bit Terraform.
-- Remove the `.terraform` directory.
+- Install 64-bit Terraform.- Remove the `.terraform` directory.
 - Run `terraform init` again to download compatible 64-bit providers.
-
-```
 terraform init
 ```
 
@@ -266,77 +259,37 @@ terraform output
 **Note:** The original screenshot cuts off the final solution for 
 issue #6. The Terraform commands above are additional practical verification steps.
 
----
-
-**Project:** AWS 3-Tier Architecture using Terraform
+---**Project:** AWS 3-Tier Architecture using Terraform
 
 **Topics Covered:** AWS, Terraform, EC2, RDS, IAM, AMI, Infrastructure as
  Code (IaC), Provider Compatibility, Troubleshooting.
+ 
+ 
+ Top 10 most important code-related points in your Terraform 3-tier architecture project:
+1. Modularization
+The architecture is split into modules (networking, autoscaling, database), making 
+the code reusable and maintainable.
 
+2. Provider and Version Locking
+The code uses providers.tf and versions.tf to specify provider and Terraform versions, 
+ensuring consistent deployments.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-VPC :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#vpcs:
-
-Route tables :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#RouteTables:
-
-IAM :- https://us-east-1.console.aws.amazon.com/iam/home?region=us-west-2#
-
-Elastic IP addresses :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#Addresses:
-
-EC2 :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#Home:
-
-Load balancers :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#LoadBalancers:
-
-Target groups :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#TargetGroups:
-
-Auto Scaling groups :- https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#AutoScalingGroups:
-
-Internet gateways :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#igws:
-
-NAT gateways :- https://us-west-2.console.aws.amazon.com/vpcconsole/home?region=us-west-2#NatGateways:
+3. Variable Usage
+Input variables in variables.tf allow easy customization for different environments without changing the code.
+4. Output Values
+Outputs (like load balancer DNS and DB password) are defined for integration with other tools and visibility 
+after deployment.
+5. Security Groups as Modules
+Security groups are modular, with explicit ingress rules controlling traffic between tiers for strong security.
+6. Data Sources for Automation
+The code uses data sources (e.g., aws_ami, cloudinit_config) to dynamically fetch the latest resources and 
+automate configuration.
+7. Auto Scaling and High Availability
+The autoscaling module provisions an Auto Scaling Group and ALB, enabling automatic scaling and redundancy.
+8. Random Password Generation
+The database module uses the random_password resource to securely generate DB credentials.
+9. IAM Integration
+EC2 instances are assigned IAM instance profiles for secure, least-privilege access to AWS services.
+10. Separation of Concerns
+Each module manages its own resources (network, compute, database), following best practices for clear 
+responsibility and easier troubleshooting.
