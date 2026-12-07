@@ -120,15 +120,19 @@ Role: DevOps IAAC Engineer
 
 Client: Jio Mart
 Project Description
-JioMart is an Indian online grocery delivery service, started as a joint venture between Reliance Retail and Jio Platforms. JioMart delivers grocery and daily essentials from nearby stores.
+JioMart is an Indian online grocery delivery service, started as a joint venture between Reliance Retail and 
+Jio Platforms. JioMart delivers grocery and daily essentials from nearby stores.
 Roles and Responsibilities
 1. Involved into the planning to taking the decision to choose multiple AWS services for our application.
 
-2. Operationalize and deployed a application which usase 40 AWS Resources / services via Terraform and manages the infrastructure.
+2. Operationalize and deployed a application which usase 40 AWS Resources / services via Terraform and manages 
+the infrastructure.
 
-3. Involved in Dev/ops projects to deploy certain infrastructure applications that this client is looking to put into production.
+3. Involved in Dev/ops projects to deploy certain infrastructure applications that this client is looking to put
+ into production.
 
-4. Designs, develops, documents, tests, and debugs new and existing configuration management (Terraform) infrastructure as code.
+4. Designs, develops, documents, tests, and debugs new and existing configuration management (Terraform) 
+infrastructure as code.
 
 5. Experience with Jenkins, AWS, Terraform and GIT as source control.
 
@@ -153,21 +157,31 @@ Top 10 most important code-related points in your Terraform 3-tier architecture 
 1. Modularization
 The architecture is split into modules (networking, autoscaling, database), making the code reusable and maintainable.
 2. Provider and Version Locking
-The code uses providers.tf and versions.tf to specify provider and Terraform versions, ensuring consistent deployments.
+The code uses providers.tf and versions.tf to specify provider and Terraform versions, ensuring consistent deployments
+.
 3. Variable Usage
 Input variables in variables.tf allow easy customization for different environments without changing the code.
+
 4. Output Values
-Outputs (like load balancer DNS and DB password) are defined for integration with other tools and visibility after deployment.
+Outputs (like load balancer DNS and DB password) are defined for integration with other tools and visibility after 
+deployment.
+
 5. Security Groups as Modules
 Security groups are modular, with explicit ingress rules controlling traffic between tiers for strong security.
+
 6. Data Sources for Automation
-The code uses data sources (e.g., aws_ami, cloudinit_config) to dynamically fetch the latest resources and automate configuration.
+The code uses data sources (e.g., aws_ami, cloudinit_config) to dynamically fetch the latest resources and 
+automate configuration.
+
 7. Auto Scaling and High Availability
 The autoscaling module provisions an Auto Scaling Group and ALB, enabling automatic scaling and redundancy.
+
 8. Random Password Generation
 The database module uses the random_password resource to securely generate DB credentials.
+
 9. IAM Integration
 EC2 instances are assigned IAM instance profiles for secure, least-privilege access to AWS services.
+
 10. Separation of Concerns
 Each module manages its own resources (network, compute, database), following best practices for clear responsibility and easier troubleshooting.
 
@@ -264,32 +278,3 @@ issue #6. The Terraform commands above are additional practical verification ste
 **Topics Covered:** AWS, Terraform, EC2, RDS, IAM, AMI, Infrastructure as
  Code (IaC), Provider Compatibility, Troubleshooting.
  
- 
- Top 10 most important code-related points in your Terraform 3-tier architecture project:
-1. Modularization
-The architecture is split into modules (networking, autoscaling, database), making 
-the code reusable and maintainable.
-
-2. Provider and Version Locking
-The code uses providers.tf and versions.tf to specify provider and Terraform versions, 
-ensuring consistent deployments.
-
-3. Variable Usage
-Input variables in variables.tf allow easy customization for different environments without changing the code.
-4. Output Values
-Outputs (like load balancer DNS and DB password) are defined for integration with other tools and visibility 
-after deployment.
-5. Security Groups as Modules
-Security groups are modular, with explicit ingress rules controlling traffic between tiers for strong security.
-6. Data Sources for Automation
-The code uses data sources (e.g., aws_ami, cloudinit_config) to dynamically fetch the latest resources and 
-automate configuration.
-7. Auto Scaling and High Availability
-The autoscaling module provisions an Auto Scaling Group and ALB, enabling automatic scaling and redundancy.
-8. Random Password Generation
-The database module uses the random_password resource to securely generate DB credentials.
-9. IAM Integration
-EC2 instances are assigned IAM instance profiles for secure, least-privilege access to AWS services.
-10. Separation of Concerns
-Each module manages its own resources (network, compute, database), following best practices for clear 
-responsibility and easier troubleshooting.
