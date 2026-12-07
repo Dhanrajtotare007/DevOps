@@ -174,7 +174,17 @@ Each module manages its own resources (network, compute, database), following be
 
 
 
+Batch-45 – Terraform Practical: Issues & Solutions
+Here is the text extracted from your image, organized into a readable table.
+#	Issue / Error	One-line Explanation	One-line Solution
+1	Ubuntu AMI – No results found	Terraform cannot find the Ubuntu 18.04 AMI matching the specified name in the selected AWS region.	Replace Bionic 18.04 with Ubuntu 22.04.
+2	RDS FreeTierRestrictionError	AWS Free Plan does not allow the selected db.t2.micro instance size for this account.	Try instance_class = "db.t3.micro" if supported by your account and region; otherwise upgrade the account plan.
+3	UnauthorizedOperation – DescribeAvailabilityZones	IAM user is blocked by an AWS Organizations Service Control Policy (SCP) from accessing Availability Zones.	Ask the AWS Organization administrator to review the SCP and allow ec2:DescribeAvailabilityZones.
+4	Terraform Provider – Application Control Policy Blocked	Terraform downloaded 32-bit (windows_386) provider plugins, but Windows Application Control blocked their execution.	Install 64-bit Terraform, remove the .terraform directory and run terraform init again to download 64-bit providers.
+5	Development 32-bit vs Production 64-bit	Different architecture or OS environments can cause provider compatibility issues when moving the same Terraform code.	Use compatible 64-bit Terraform and provider versions in both environments; verify OS, architecture and dependencies.
+6	Terraform Apply Successful – 3	Terraform successfully created 3 resources.	Verify resources in AWS Console and ...
 
+Note: The text for issue #5 is partially obscured, and issue #6 is cut off at the bottom of the image. The visible portions have been extracted, with minor formatting adjustments.
 
 
 
