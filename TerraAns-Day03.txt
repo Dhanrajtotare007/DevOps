@@ -1,0 +1,92 @@
+
+
+# **What is Configuration Management?**
+
+Configuration management in terms of **Ansible** means that it maintains configuration of the computer systems, 
+servers, and software in a desired, consistent state. It’s a way to make sure that a system performs as
+ it’s expected to as changes are made over time.
+
+**Managing IT** system configurations involves defining a system’s desired state—like server 
+configuration—then building and maintaining those systems. Closely related to configuration 
+assessments and drift analyses, configuration management uses both to identify systems to update, 
+reconfigure, or patch.
+
+Such information typically includes the exact versions and updates that have been applied to 
+installed software packages and the locations and network addresses of hardware devices. For 
+e.g. If you want to install the new version of Nginx, and start the service on all of the
+ machines present in your enterprise, it is not feasible for you to manually go and update each and every machine.
+
+You can install Nginx in one go on all of your machines with Ansible playbooks and inventory 
+written in the most simple way. All you have to do is list out the IP addresses of your nodes in 
+the inventory and write a playbook to install Nginx. Run the playbook from your control machine 
+& it will be installed on all your nodes.
+
+
+# **What is Ansible?**
+
+**Ansible is an open-source software provisioning, configuration management,
+ and application-deployment/management/operation tool.**
+
+Ansible is simple open source IT engine which automates application deployment,
+ intra service orchestration, cloud provisioning and many other IT operations activity.
+
+Ansible is easy to deploy because it does not use any agents or custom security infrastructure.
+
+Ansible uses playbook.
+
+Ansible is the simplest way to automate apps and IT infrastructure. 
+Application Deployment + Configuration Management + Continuous Delivery.
+
+Ansible is a radically simple IT automation engine that automates cloud provisioning, 
+configuration management, application deployment, intra-service orchestration, and many other IT needs.
+
+
+# **Key Features of Ansible**
+
+## **1. SIMPLE**
+
+- Human readable automation
+- No special coding skills needed
+- Tasks executed in order
+
+**Get productive quickly**
+
+## **2. POWERFUL**
+
+- App deployment
+- Configuration management
+- Workflow orchestration
+
+**Orchestrate the app lifecycle**
+
+## **3. AGENTLESS**
+
+- Agentless architecture
+- Uses OpenSSH & WinRM
+- No agents to exploit or update
+
+**More efficient & more secure**
+
+
+
+# **Some Common Words Related to Ansible**
+
+### **1. Master Ansible / Server**
+
+A process on the machine that provides the service.
+
+### **2. Target Machine**
+
+A machine we are about to configure with Ansible.
+
+### **3. Task**
+
+An action (run this, install, delete that, etc.) managed by Ansible.
+
+### **4. Playbook**
+
+The YAML file where Ansible commands/code are written and executed on a target machine.
+
+### **5. Inventory File / Hosts File**
+
+A file where all IP addresses are available to perform an action.
