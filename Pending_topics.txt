@@ -61,3 +61,6 @@ FATAL	Critical failure	Application cannot start
 
 
 3-tier-project complete analysis , and understanding....
+
+
+Q. explain architecture of ansible...?
