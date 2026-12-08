@@ -90,3 +90,6 @@ The YAML file where Ansible commands/code are written and executed on a target m
 ### **5. Inventory File / Hosts File**
 
 A file where all IP addresses are available to perform an action.
+
+
+
