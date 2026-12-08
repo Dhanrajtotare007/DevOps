@@ -278,3 +278,252 @@ issue #6. The Terraform commands above are additional practical verification ste
 **Topics Covered:** AWS, Terraform, EC2, RDS, IAM, AMI, Infrastructure as
  Code (IaC), Provider Compatibility, Troubleshooting.
  
+ 
+ Q. why we have to take the greater than 0.14.0+ version of terraform always...?
+ --> before version 0.12 what was happening..we had to provide access_key and secreate_key in to the 
+ code intself......it was 5 years back
+ but from vesion 0.13 onwards we dont need to write s_key and a_key in to the code we have cloud plug ins
+ where we can set up the keys...thats why
+ 
+ 
+ # **Terraform Init**
+
+**Terraform Workflow:**
+
+`init` → `plan` → `apply` → `destroy`
+
+### **What is Terraform Init?**
+
+The Terraform `init` command is used to initialize a working directory containing Terraform configuration files.
+
+During initialization, the configuration is searched for module blocks, and the source code for referenced 
+modules is retrieved from the locations given in their source arguments.
+
+Terraform must initialize the provider before it can be used.
+
+Initialization downloads and installs the provider's plugin so that it can later be executed.
+
+Initializes the backend configuration.
+
+It will not create any sample files like `http://example.tf`.
+
+
+# **Terraform Plan**
+
+**Terraform Workflow:**
+
+`init` → `plan` → `apply` → `destroy`
+
+### **What is Terraform Plan?**
+
+The Terraform `plan` command is used to create an execution plan.
+
+It will not modify things in infrastructure.
+
+Terraform performs a refresh, unless explicitly disabled, and then determines 
+what actions are necessary to achieve the desired state specified in the configuration files.
+
+This command is a convenient way to check whether the execution plan for a set of changes
+ matches your expectations without making any changes to real resources or to the state.
+ 
+ 
+ # **Terraform Apply & Terraform Refresh**
+
+**Terraform Workflow:**
+
+`init` → `plan` → `apply` → `destroy`
+
+## **1. Terraform Apply**
+
+The Terraform `apply` command is used to apply the changes required to reach the desired state of the configuration.
+
+Terraform apply will also write data to the `terraform.tfstate` file.
+
+Once the application is completed, resources are immediately available.
+
+## **2. Terraform Refresh**
+
+The Terraform `refresh` command is used to reconcile the state Terraform knows about (via its state file) with the real-world infrastructure.
+
+This does not modify infrastructure but does modify the state file.
+
+
+# **Terraform Destroy**
+
+**Terraform Workflow:**
+
+`init` → `plan` → `apply` → `destroy`
+
+### **What is Terraform Destroy?**
+
+The Terraform `destroy` command is used to destroy the Terraform-managed infrastructure.
+
+The `terraform destroy` command is not the only command through which infrastructure can be destroyed.
+
+You can remove the resource block from the configuration and run `terraform apply`. This way, you can
+ destroy the infrastructure.
+ 
+ 
+ ## terraform validate 
+ 
+ # **Terraform Files:&#x20;**`.terraform`**,&#x20;**`.terraform.lock.hcl`**&#x20;and&#x20;**`terraform.tfstate`
+
+### **1.&#x20;**`.terraform`**&#x20;Folder**
+
+The `.terraform` folder is created during the `terraform init` process and contains all providers that were required and installed to create/amend the infrastructure.
+
+### **2.&#x20;**`.terraform.lock.hcl`**&#x20;File**
+
+The `.terraform.lock.hcl` file is also created during the `terraform init` process and is used to track dependency locks based on the providers, modules, and current configuration.
+
+### **3.&#x20;**`terraform.tfstate`**&#x20;File**
+
+The `tfstate` file is crucial since it tracks the state of the infrastructure based on changes Terraform has made.
+
+This is created and updated each time an `apply` or `destroy` command is run.
+
+
+# **Terraform Modules**
+
+Modules are groups of resources that are deployed and used together.
+
+Modules could be in single or multiple manifest (`.tf`) files in a single directory.
+
+The main reason for writing modules is to encourage **reusability** and to quicken future deployment.
+
+For example, deploying resources in a repeatable manner.
+
+By creating a module that contains the code for each component, you can deploy multiple base 
+configurations using variables to customize each environment. The module ensures all components
+ are deployed to known standards.
+
+By calling a module from a top-level working directory, it becomes known as a **child module**. 
+In most circumstances, a root module would call multiple child modules.
+
+For example, to build a network environment, then deploy a web server and then a backend database.
+
+
+
+# **Terraform Cloud**
+
+**Terraform Cloud (TFC)** is a free-to-use, self-service SaaS platform that extends the capabilities of the open-source Terraform CLI and adds collaboration and automation features.
+
+The remote backend stores Terraform state and may be used to run operations in Terraform Cloud. When using full remote operations, commands like `terraform plan` or `terraform apply` can be executed in Terraform Cloud's run environment, with log output streaming to the local terminal.
+
+Sentinel is an embedded policy-as-code framework integrated with HashiCorp Enterprise products.
+
+Sentinel is a proactive service.
+
+**Note:** Terraform Cloud always encrypts the state at rest and protects it with TLS in transit.
+
+
+# **Terraform Enterprise**
+
+Terraform Enterprise provides several added advantages compared to Terraform Cloud.
+
+Some of these include:
+
+- **Single Sign-On**
+- **Auditing**
+- **Private Data Center Networking**
+- **Clustering**
+
+Team & Governance features are not available for Terraform Cloud Free (Paid).
+
+
+
+# **Terraform Definitions**
+
+### **1. Variables**
+
+Declare variables for dynamic values that may change across environments.
+ For instance, you might define variables for regions, instance sizes, or network configurations.
+
+### **2. tfvars Files**
+
+Separate variable values from your Terraform code by utilizing tfvars files. 
+This allows you to manage different configurations for each environment without
+ modifying the core infrastructure code.
+
+### **3. Outputs**
+
+Use outputs to expose values that are useful for other Terraform configurations or scripts.
+ This promotes reusability and makes it easier to consume the outputs in subsequent stages 
+ of your infrastructure pipeline.
+ 
+ 
+ 
+ 
+ # **Definitions – Terraform Modules**
+
+**Modules:** Encapsulate infrastructure components into modules for reusability.
+
+Modules are a critical component of production-grade Terraform configurations. They give infrastructure developers the ability to split infrastructure services into separate components.
+
+Modules separate pieces of the infrastructure into reusable, testable units.
+
+Modules also provide a way for the community to share. You can find hundreds of modules on the Terraform Registry.
+
+It is highly recommended to look at the community-made modules before creating your own from scratch.
+
+
+# **Conclusion – Terraform**
+
+The Terraform CLI is a powerful tool for deploying and managing infrastructure via chosen providers.
+
+Though simple to download and use, prior planning is needed to ensure adherence to best practices, 
+such as using remote backend state storage, modules, and workspaces.
+
+As operations and development teams grow, look to centralize and automate key operations using code 
+repositories and pipelines.
+
+You may wish to look into managed platforms like Terraform Cloud and Enterprise to simplify these processes.
+ Whatever option you choose, though, the earlier you put these best practices into operation,
+ the easier your Terraform platforms will scale as your organization grows.
+ 
+ 
+ 
+ ## Other important Terraform workspace commands
+Command	Purpose
+terraform workspace list	List all workspaces
+terraform workspace new dev	Create and switch to dev
+terraform workspace select dev	Switch to existing dev
+terraform workspace show	Display active workspace
+terraform workspace delete dev	Delete an inactive, empty workspace
+terraform workspace select default	Switch to default workspace
+
+
+Q: What is a Terraform Workspace?
+
+A Terraform Workspace is a feature that allows us to manage multiple independent 
+state files using the same Terraform configuration. Each workspace maintains its own state,
+ which helps manage different sets of infrastructure resources.
+ 
+ 
+ File	Interview-ready definition
+1. main.tf	         Contains the main infrastructure configuration, such as resources and module calls, 
+                     used to create and manage infrastructure.	
+
+2. providers.tf	     Defines the required providers and their configurations, such as AWS, Azure, or GCP,
+                     that Terraform uses to interact with cloud platforms.
+					 
+3. variables.tf	     Declares input variables to make Terraform configurations dynamic, flexible, and reusable.
+
+4. terraform.tfvars	 Provides actual values for input variables declared in variables.tf, 
+                     allowing customization without modifying the main configuration.
+					 
+5. outputs.tf	     Defines output values to display or expose important information 
+                     about the infrastructure, such as instance IDs, public IP addresses, or VPC IDs.
+					 
+6. datasource.tf	 Defines data sources to fetch information about existing infrastructure or 
+                     external resources without creating them.
+					 
+7. backend.tf	     Configures where and how Terraform stores its state file, such as locally or
+                     remotely in an AWS S3 bucket.
+					 
+					 
+					 172.17.0.3
+					 172.17.0.4
+					 
+					 docker exec -it ansible_master bash
+					 docker exec -it target1 bash
