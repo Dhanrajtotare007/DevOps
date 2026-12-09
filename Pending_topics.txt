@@ -64,3 +64,6 @@ FATAL	Critical failure	Application cannot start
 
 
 Q. explain architecture of ansible...?
+
+Q. add-apt-repository --yes --update ppa:ansible/ansible
+# updating repo for all soft - so python will be known to every component , not mandatory
