@@ -370,4 +370,65 @@ solun:- ansible control machine is not able to reach to client, make sure client
   host: 172.17.0.2  (only on this host) 
   
   
+  ------- ansible roles-----
+  roles provide a framework for fully independent , or interdependent collection of variables, tasks, files, 
+  , templates and modules.
   
+  In ansible, the role is primary mechanism for breaking a playbook into multiple files. this simplifies writing
+  complex playbooks allow you to logically break the playbook into reusable components.
+  
+  
+  ### Creating new role in ansible ###
+  the directory structure is roles is essential to create new role.
+  Role Structure 
+  Roles have a Structured layout on the file system. the default structure can be 
+  changed but for now let us stick to defaults.
+  
+  ansible-galaxy -h 
+  usage 
+  ansible-galaxy[delete|import|info|init|install|list|login|remove|search|setup]
+  [--help] [options]
+  
+  
+  What is ansible-galaxy?
+Ansible Galaxy is a platform and command-line tool used to discover, download, 
+create, and manage reusable Ansible roles and collections. 
+It helps DevOps engineers standardize automation and reduce code duplication.
+
+ansible-galaxy role init myrole (used to create a new Ansible role with a predefined directory structure.)
+ansible-galaxy role install geerlingguy.nginx   (prebuilt Ansible role created by Jeff Geerling)
+ansible-galaxy collection install community.general (Ansible collection maintained by community contributors.)
+
+
+ansible-galaxy init --force --offline apacherole
+
+you can verify the structure with utility tree
+apt install tree
+  
+  ################################
+  
+  
+  ------ dont know need to dig-----
+  
+  https:// github.com/DevSecOpsG/ansibleplaybookwithroles
+  
+  open .yaml file and update the host as per your requirement like host:localhost or host:all
+  
+  OpenJDK8
+  to install openjdk8
+   ansible-playbook ansibleplaybookwithroles/openjdk8.yml
+   
+   Maven 
+   to install maven:
+   ansible-playbook ansibleplaybookwithrole/maven.yml
+   
+   follow the below command to install the belwo tools and applications on n number of machines or localhosts
+   
+   ansible-playbook ansibleplaybookwithrole/node.yml
+   ansible-playbook ansibleplaybookwithrole/tools.yml
+   ansible-playbook ansibleplaybookwithrole/kubernetes.yml
+   ansible-playbook ansibleplaybookwithrole/tilix.yml
+   ansible-playbook ansibleplaybookwithrole/docker.yml
+  
+  
+  -----------------------------------------------
