@@ -1,0 +1,10 @@
+
+provisened in 3 module
+
+
+
+size of data base  - 1tb
+
+how you are managing your backend 
+why you are choosing s3
+in the s3 which file you are sending... = state file
