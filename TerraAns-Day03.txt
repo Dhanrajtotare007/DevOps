@@ -146,16 +146,17 @@ https://github.com/CloudDevOpsHub/batch-45-Multi-Cloud-DevOps-with-AI-Code/blob/
 
 
 Part 1 Create 3 ubuntu VM’s or Docker container 
-Step 1 Go to docker playground create an  instance / node and create 3 Ubuntu  container 
+Step 1 Go to docker playground or gcp create an  instance / node and create 3 Ubuntu  container 
+OR create a vm with large capacity and  inside the vm create 2 containers with name target 1 and target 2
 
 1ˢᵗ - ansible_master 
 2ⁿᵈ target 1
 3ʳᵈ target 2
 
-Step 2 create containers     
+Step 2 install docker & create containers     
 
 sudo -i
-apt-get update && apt install docker.io -y
+apt-get update && apt install docker.io -y 
 
 docker run -itd --name ansible_master ubuntu /bin/bash
 docker run -itd --name target1 ubuntu /bin/bash
@@ -166,13 +167,22 @@ docker ps
 
 Part 2 install Ansible and requies tools in ansible_master 
 Step 4 go to ansible_master container  update the ubuntu and install some dependencies and ansible
+# ansible has dependencies on python - python-is-python3
+# there is no default editor in docker container so - vi editor
+# iputils-ping for ping to check connectivity
+# openssh-client - for ssh connection
 
 docker exec -it ansible_master bash
 apt update
 apt install python-is-python3 vim iputils-ping openssh-client -y
-                           Geographical area 6 city 44
+# it will ask Geographical area select asia , kolkata
+
 apt install software-properties-common
+# updating the all softwares properties
+ 
 add-apt-repository --yes --update ppa:ansible/ansible
+# updating repo for all soft - so python will be known to every component , not mandatory
+ 
 apt install ansible
 
 ansible --version
@@ -188,7 +198,7 @@ Step 6 Update and install SSH and required dependencies
 apt update
 apt install vim python-is-python3 iputils-ping openssh-client -y
 apt-get install openssh-client openssh-server -y
-Geographical area 6 city 44
+# Geographical area 6 city 44 - asia/kolkata
 
 Step 7 edit sshd_config to allow SSH and root login as ansible requires
 
@@ -234,7 +244,8 @@ Step 13 edit ansible host file and provide the target IP’s
 cd /etc/ansible/
 ls
 Go to hosts file   
-provide the IP of the target machines   like 172.17.0.3
+provide the IP of the target machines   like 172.17.0.3 
+# paste the ips of target anywhere in host file
 
 Step 14 verify as you are able to ping target machine from ansible_master
 
@@ -294,4 +305,69 @@ vi installnginx.yaml
 Step 18 :   Run ansible playbook
 
 ansible-playbook installnginx.yaml 
-ansible-playbook -i  host installnginx.yaml      
+ansible-playbook -i  host installnginx.yaml     
+
+
+Q. where does the ansibls set up is located...?
+--> ect/ansible 
+
+
+Q. if you rerun the same playbook file what will happen..?
+--> it will execute but show changed =0
+
+I	Q. if you have 100 servers..? would you connect them directly or check before it..?
+
+ans:- we have to check before connection using "ansible all -m ping"  this command.
+The command ansible all -m ping is used to check connectivity between the Ansible 
+Control Node and all managed nodes defined in the Ansible inventory.
+it will show if there is any server which is not able to connect , and we can fix that one.
+(interview issue story to tell)
+
+## ansible command issue..
+
+issue 1 :- unreachable
+solution:- check connectivity via ping and set up and fix
+
+
+issue 2:- failed to connec to the host via ssh permission denied(public key , private key)
+solu:- 
+- ansible control server is failed to authenticate the connection to the client.
+- public key , transfer issue
+- check ssh key set up , login manually via ssh - ssh root@ip
+
+issue:-3
+"msg" failed to connect to the via ssh:
+ssh: connect to host 172.0.3 port 22 No route to host
+solun:- ansible control machine is not able to reach to client, make sure client hostname is resolved via
+- /etc/host of ansible control server.
+- by etc/ansible/host of your custome ansible inventory file
+- also network connectivity over port 22 from ansible control machine to the client is working
+  fine (test using telnet command telnet ip port i.e. "telnet 10.0.1.20 22")    
+  
+  issue 4
+  skipping no host matched.
+  
+  soln:- 
+  check the host file of control node if ip is available or not.
+  
+  
+  ## if you want to execute particular task on certain number of ips only 
+  then while mentioning ips in control node hosts file we have to mention web before ips
+  i.e. 
+  [web]
+  172.17.0.3
+  172.17.0.4
+  
+  
+  and in the playbook you have to mention 
+  ---
+  host: web 
+  so the task will only be executed on the ips under web group not all, this is  calling group
+  
+  likewise 
+  
+  ---
+  host: 172.17.0.2  (only on this host) 
+  
+  
+  
