@@ -404,6 +404,28 @@ ansible-galaxy init --force --offline apacherole
 
 you can verify the structure with utility tree
 apt install tree
+
+## creating new role ###
+ansible-galaxy init rajroles
+ls
+apt install tree 
+tree rajroles
+
+Command	Purpose
+init	Create a new Ansible role structure.
+install	Install roles or collections.
+list	List installed roles or collections.
+search	Search for available roles.
+info	Display information about a role.
+remove	Remove installed roles or collections.
+import	Import a role into Ansible Galaxy.
+delete	Delete a role from Galaxy (where supported).
+login	Authenticate with Galaxy (legacy/version-dependent).
+setup	Configure Galaxy integrations (legacy/version-dependent).
+--help	Display available commands and options.
+
+
+
   
   ################################
   
