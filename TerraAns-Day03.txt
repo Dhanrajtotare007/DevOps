@@ -105,7 +105,8 @@ step 1, step 2 and step 3
 
 step 4
 
-### **Part 3: Setup Number of Target Machines (2) / Container (2), Configure SSH and Allow PermitRootLogin and Change the Root Password**
+### **Part 3: Setup Number of Target Machines (2) / Container (2), Configure SSH and Allow 
+PermitRootLogin and Change the Root Password**
 
 step 5, step 6, step 7, step 8, step 9
 
