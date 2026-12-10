@@ -43,9 +43,35 @@ echo "  "
 echo "****** human readable system config ******"
 df -h 
 
-attaching file with it check git
+
+
+#### calling variable in shellscripting ###
+
+#! /bin/bash
+
+echo "this is shellscripting by dhanraj - learning creating and calling variable"
+ls
+SOMEVAR='am calling from variable, i am done executing ls command'
+echo "$SOMEVAR"
+
+################# calling cammand using echo with "String($command)"
+Q.what $ does 
+ans:- $ calls the variable
+
+
+
+
+
+
+###################
 
 
 
 # in shellscripting  in a series of command written in .sh file , one command is wrong it will show error for that
 command and other commands befor and after the wrong command will execute successfully , unlike java.
+
+giving all permision to the owner-group-user
+chomd 777 filename.sh (421 421 421)
+421421421
+rwxrwxrwx
+---------
