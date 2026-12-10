@@ -1,0 +1,51 @@
+
+#### 
+Q.what is shell scripting...?
+ans- 
+shell scripting is writing a series of commands for the shell that can be executed.
+it can combine both lengthy and repetitive sequence of commands into a single and simple script.
+you can store this script and execute it whenever you want. this significantly reduces the effort 
+required by the end-user.
+
+short: Shell scripting is the process of writing a series 
+of Linux/Unix commands in a script file to automate repetitive tasks, reduce manual effort, and save time.
+
+following are the steps to create a shell script 
+Creat a file using text editor such as vi or any other editor
+name script file with extention .sh 
+start the script with #! /bin/sh
+write some code commands
+save the script file as filename.sh
+for executing the script type bash filename.sh
+
+"#!" is an operator called shebang that points the script to the interpreter location.
+so if we use "#! /bin/sh" the script points to bourne-shell.
+
+example file 
+
+#! /bin/bash/
+#
+echo "****** listing the location ******"
+ls
+
+echo "  "
+echo "***** monitoring the system *******"
+ps
+
+echo "  "
+echo "***** current directory *********"
+pwd
+
+echo "  "
+touch jilebi
+
+echo "  "
+echo "****** human readable system config ******"
+df -h 
+
+attaching file with it check git
+
+
+
+# in shellscripting  in a series of command written in .sh file , one command is wrong it will show error for that
+command and other commands befor and after the wrong command will execute successfully , unlike java.
