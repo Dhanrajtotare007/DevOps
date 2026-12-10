@@ -3,7 +3,7 @@ provisened in 3 module
 
 
 
-size of data base  - 1tb
+size of data base  - 512 gb
 
 how you are managing your backend 
 why you are choosing s3
