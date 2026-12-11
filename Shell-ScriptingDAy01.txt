@@ -53,14 +53,29 @@ echo "this is shellscripting by dhanraj - learning creating and calling variable
 ls
 SOMEVAR='am calling from variable, i am done executing ls command'
 echo "$SOMEVAR"
+#####################
 
-################# calling cammand using echo with "String($command)"
+
+####### calling cammand using echo with "String($command)" ###########
+#! /bin/bash
+echo "hello my name is dhanraj, who are you..?"
+echo "my current username is $(whoami) with os name $(uname) and systems hostname is $(hostname)"
+echo "nice to meet you dhanraj"
+
+########
+user input command
+
+#! /bin/bash
+
+echo "user input from the command line"
+echo "Enter your name.. "
+read name
+echo "welcome $name to the learning session of shell scripting and user input command line"
+
+
+########################
 Q.what $ does 
 ans:- $ calls the variable
-
-
-
-
 
 
 ###################
@@ -75,3 +90,11 @@ chomd 777 filename.sh (421 421 421)
 421421421
 rwxrwxrwx
 ---------
+
+
+Q. What are the benefits of shell scripting?
+
+Answer: Shell scripting helps automate repetitive tasks, saves time, reduces human errors, 
+and improves operational efficiency. It is widely used in Linux system administration, 
+monitoring, backups, application deployments, and DevOps CI/CD pipelines.
+
