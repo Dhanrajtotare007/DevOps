@@ -95,6 +95,33 @@ ps -ef >> ~/system_info.log
 
 
 #########
+Difference between > and >>
+- > (Output redirection): Creates a file if it doesn't exist or overwrites its existing content.
+- >> (Append redirection): Creates a file if it doesn't exist or appends output to the end of an existing file.
+
+### Important date commands for DevOps
+Command	Purpose
+date	            Display current date and time
+date +%Y-%m-%d	    Display date as YYYY-MM-DD
+date +%H:%M:%S	    Display current time
+date +%d/%m/%Y	    Display date as DD/MM/YYYY
+date -u	            Display current UTC time
+date -d "yesterday"	Display yesterday's date
+date -d "tomorrow"	Display tomorrow's date
+date +%s	        Display Unix timestamp in seconds
+
+######Important ps commands for DevOps
+Command	Purpose
+ps	                    Show processes associated with current terminal
+ps -ef	                Show all processes in full-format listing
+ps aux	                Show all processes with CPU and memory usage
+ps -u root	            Show processes belonging to root
+ps -p 1234	            Show details of process ID 1234
+ps aux \| grep nginx	Find Nginx processes
+ 
+##
+w - shows currently logged-in users and what they are doing on the system.
+    Rscen:- Check who is logged in to a production Linux server and what commands they are running. 
 
 
 
