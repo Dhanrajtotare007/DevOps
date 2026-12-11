@@ -80,6 +80,22 @@ ans:- $ calls the variable
 
 ###################
 
+#### Scenario: creat a new file with the name sytem_info.log and redirect the system monitoring details 
+like date & time, logged in user list , show running process in the file...####
+#!/bin/bash
+
+echo "===== DATE =====" > ~/system_info.log
+date >> ~/system_info.log
+
+echo "===== LOGGED-IN USERS =====" >> ~/system_info.log
+w >> ~/system_info.log
+
+echo "===== RUNNING PROCESSES =====" >> ~/system_info.log
+ps -ef >> ~/system_info.log
+
+
+#########
+
 
 
 # in shellscripting  in a series of command written in .sh file , one command is wrong it will show error for that
