@@ -240,8 +240,16 @@ Operator	Purpose
 2>&1	Redirect stderr to stdout's current destination
 &>	    Redirect both stdout and stderr (Bash)
 
-####
-giving all permision to the owner-group-user
+#### Linux treats standard output (stdout) and standard error (stderr) as two separate output streams by default.
+    that why by writing 2>&1 we are collecting both at one file.
+	
+	
+### The difference between cron and crontab is simple:
+- Cron is the Linux background service (daemon) that executes scheduled jobs.
+- Crontab is the configuration file and command used to manage those scheduled jobs.
+
+	
+###giving all permision to the owner-group-user
 chomd 777 filename.sh (421 421 421)
 421421421
 rwxrwxrwx
