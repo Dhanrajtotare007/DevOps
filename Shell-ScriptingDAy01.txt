@@ -128,11 +128,58 @@ w - shows currently logged-in users and what they are doing on the system.
 # in shellscripting  in a series of command written in .sh file , one command is wrong it will show error for that
 command and other commands befor and after the wrong command will execute successfully , unlike java.
 
+
+### #scenario:- you have linux server running on application the has 100 gb disk space and suddenly 
+#log of application files started consuming a lot of space.
+# if disck usage reaches more than 80%, you want to know about it befor the server runs out of space.
+#solution create a bash script that checks disk usage
+
+
+#!/bin/bash
+
+# Set the disk usage limit
+LIMIT=80
+
+# Check disk usage of root filesystem
+USAGE=$(df / | tail -1 | awk '{print $5}' | tr -d '%')
+
+echo "Current disk usage is $USAGE%"
+
+if [ "$USAGE" -ge "$LIMIT" ]
+then
+    echo "Warning! Disk usage is 80% or more"
+else
+    echo "Disk space is OK"
+fi
+
+
+#### explaination 
+Command	              Explanation
+df /	              Displays disk space usage for the filesystem containing /.
+tail -1	              Extracts the last line of the output.
+awk '{print $5}'	  Extracts the fifth column, which contains disk usage percentage.
+tr -d '%'	          Removes the % symbol.
+$(...)	              Executes the commands and captures their output.
+
+##### 4. Important Linux comparison operators
+Operator	Meaning	                     Example
+-eq	        Equal to	                 "[ ""$a"" -eq ""$b"" ]"
+-ne	        Not equal to	             "[ ""$a"" -ne ""$b"" ]"
+-gt	        Greater than	             "[ ""$a"" -gt ""$b"" ]"
+-ge	        Greater than or equal	     "[ ""$a"" -ge ""$b"" ]"
+-lt	        Less than	                 "[ ""$a"" -lt ""$b"" ]"
+-le	        Less than or equal	         "[ ""$a"" -le ""$b"" ]"
+
+######
+
 giving all permision to the owner-group-user
 chomd 777 filename.sh (421 421 421)
 421421421
 rwxrwxrwx
 ---------
+
+
+
 
 
 Q. What are the benefits of shell scripting?
