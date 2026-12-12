@@ -134,7 +134,7 @@ command and other commands befor and after the wrong command will execute succes
 # if disck usage reaches more than 80%, you want to know about it befor the server runs out of space.
 #solution create a bash script that checks disk usage
 
-
+########
 #!/bin/bash
 
 # Set the disk usage limit
@@ -152,6 +152,13 @@ else
     echo "Disk space is OK"
 fi
 
+###########
+
+As a DevOps engineer, you could use this script with cron to check disk usage every five minutes 
+and trigger an alert when usage crosses 80%.
+*/5 * * * * /bin/bash /home/ubuntu/shell7.sh 
+
+#######
 
 #### explaination 
 Command	              Explanation
@@ -171,6 +178,33 @@ Operator	Meaning	                     Example
 -le	        Less than or equal	         "[ ""$a"" -le ""$b"" ]"
 
 ######
+
+In Bash scripting, fi is used to end an if conditional statement.
+Remember these Bash closing keywords:
+Opening	    Closing
+if         	fi
+case	    esac
+for	        done
+while	    done
+until	    done
+
+##################
+Step to create cronjob and redirect output to another file.
+
+crontab -l 
+# list all existing scheculed cron jobs
+crontab -e
+# create or edit cronjob
+select editor from option.
+2
+# enter cronjob /bin/bash  /path/file.sh >> /path/monitor.log 2>&1 
+i.e. */2 * * * * /bin/bash  ~/shell7.sh >> ~/monitor.log 2>&1
+
+# here using bin bash so dont need explicite permission to execute the file
+# check cronjob using crontab -l
+
+
+#####
 
 giving all permision to the owner-group-user
 chomd 777 filename.sh (421 421 421)
