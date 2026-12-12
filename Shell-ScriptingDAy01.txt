@@ -245,9 +245,11 @@ Operator	Purpose
 	
 	
 ### The difference between cron and crontab is simple:
-- Cron is the Linux background service (daemon) that executes scheduled jobs.
-- Crontab is the configuration file and command used to manage those scheduled jobs.
+- Cron is the Linux background service (daemon) that executes scheduled jobs. (Executes scheduled tasks)
+- Crontab is the configuration file and command used to manage those scheduled jobs.(Defines when and what to execute)
 
+## Each Linux user can have their own crontab. For example, 
+crontab -e edits the current user's scheduled jobs, whereas sudo crontab -e edits the root user's scheduled jobs
 	
 ###giving all permision to the owner-group-user
 chomd 777 filename.sh (421 421 421)
@@ -256,12 +258,40 @@ rwxrwxrwx
 ---------
 
 
-
-
-
 Q. What are the benefits of shell scripting?
 
 Answer: Shell scripting helps automate repetitive tasks, saves time, reduces human errors, 
 and improves operational efficiency. It is widely used in Linux system administration, 
-monitoring, backups, application deployments, and DevOps CI/CD pipelines.
+monitoring, backups, application deployments, and DevOps CI/CD pipelines. 
+
+
+### fyi .... this was happening 10 yrs back.. service health check ... how to check and restart if not running
+
+#!/bin/bash
+
+# Define the service name
+SERVICE="nginx"
+
+# Check whether the service is running
+if systemctl is-active --quiet "$SERVICE"
+then
+    echo "$SERVICE is running"
+else
+    echo "$SERVICE is not running"
+    echo "Starting $SERVICE..."
+
+    # Attempt to start the service
+    if systemctl start "$SERVICE"
+    then
+        echo "$SERVICE started successfully"
+    else
+        echo "Failed to start $SERVICE"
+        exit 1
+    fi
+fi
+
+### you can write script for any service and set cronjob for every 30 min for the service which you wanted to keep 
+running or the service stop automatically....and redirect output to the another file.
+
+
 
