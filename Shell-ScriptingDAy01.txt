@@ -231,8 +231,16 @@ Descriptor	Name	 Purpose
 1	       stdout	 Standard output (normal messages)
 2	        stderr	 Standard error (error messages)
 
-###
+###4. Difference between redirection operators
+Operator	Purpose
+>	    Redirect stdout, overwrite file
+>>	    Redirect stdout, append to file
+2>	    Redirect stderr, overwrite file
+2>>	    Redirect stderr, append to file
+2>&1	Redirect stderr to stdout's current destination
+&>	    Redirect both stdout and stderr (Bash)
 
+####
 giving all permision to the owner-group-user
 chomd 777 filename.sh (421 421 421)
 421421421
