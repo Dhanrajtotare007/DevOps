@@ -216,9 +216,22 @@ sudo apt install cron -y
 # check the logs
 cat ~/monitor.log
 
+##### Important cron commands for DevOps interviews
+Command	Purpose
+crontab -e    	               Create or edit cron jobs
+crontab -l	                   List scheduled cron jobs
+crontab -r	                   Delete all current user's cron jobs
+sudo systemctl status cron	   Check cron service status
+sudo systemctl restart cron  	Restart cron service
 
+######### 1. Understanding file descriptors
+Linux uses three standard file descriptors:
+Descriptor	Name	 Purpose
+0	        stdin	 Standard input (keyboard by default)
+1	       stdout	 Standard output (normal messages)
+2	        stderr	 Standard error (error messages)
 
-#####
+###
 
 giving all permision to the owner-group-user
 chomd 777 filename.sh (421 421 421)
