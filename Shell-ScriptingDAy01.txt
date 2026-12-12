@@ -203,6 +203,20 @@ i.e. */2 * * * * /bin/bash  ~/shell7.sh >> ~/monitor.log 2>&1
 # here using bin bash so dont need explicite permission to execute the file
 # check cronjob using crontab -l
 
+# checks the if cronservice is active & running or not 
+sudo systemctl status cron 
+
+# if cron is not enable enable it 
+sudo systemctl enable --now cron 
+
+# if cron is not installed install it
+sudo apt update
+sudo apt install cron -y
+
+# check the logs
+cat ~/monitor.log
+
+
 
 #####
 
