@@ -13,17 +13,17 @@ of Linux/Unix commands in a script file to automate repetitive tasks, reduce man
 following are the steps to create a shell script 
 Creat a file using text editor such as vi or any other editor
 name script file with extention .sh 
-start the script with #! /bin/sh
+start the script with #! /bin/bash
 write some code commands
 save the script file as filename.sh
 for executing the script type bash filename.sh
 
 "#!" is an operator called shebang that points the script to the interpreter location.
-so if we use "#! /bin/sh" the script points to bourne-shell.
+so if we use "#! /bin/bash" the script points to bourne-shell.
 
 example file 
 
-#! /bin/bash/
+#! /bin/bash
 #
 echo "****** listing the location ******"
 ls
@@ -162,7 +162,7 @@ and trigger an alert when usage crosses 80%.
 
 #### explaination 
 Command	              Explanation
-df /	              Displays disk space usage for the filesystem containing /.
+df /	              Displays disk space usage for the filesystem containing /
 tail -1	              Extracts the last line of the output.
 awk '{print $5}'	  Extracts the fifth column, which contains disk usage percentage.
 tr -d '%'	          Removes the % symbol.
@@ -170,12 +170,13 @@ $(...)	              Executes the commands and captures their output.
 
 ##### 4. Important Linux comparison operators
 Operator	Meaning	                     Example
--eq	        Equal to	                 "[ ""$a"" -eq ""$b"" ]"
--ne	        Not equal to	             "[ ""$a"" -ne ""$b"" ]"
--gt	        Greater than	             "[ ""$a"" -gt ""$b"" ]"
--ge	        Greater than or equal	     "[ ""$a"" -ge ""$b"" ]"
--lt	        Less than	                 "[ ""$a"" -lt ""$b"" ]"
--le	        Less than or equal	         "[ ""$a"" -le ""$b"" ]"
+-eq	        Equal to	                 "[ "$a" -eq "$b" ]"
+-ne	        Not equal to	             "[ "$a" -ne "$b" ]"
+-gt	        Greater than	             "[ "$a" -gt "$b" ]"
+-ge	        Greater than or equal	     "[ "$a" -ge "$b" ]"
+-lt	        Less than	                 "[ "$a" -lt "$b" ]"
+-le	        Less than or equal	         "[ "$a" -le "$b" ]"
+
 
 ######
 
@@ -294,4 +295,33 @@ fi
 running or the service stop automatically....and redirect output to the another file.
 
 
+## how to add new user using script
 
+#!/bin/bash
+
+USERNAME=$1
+
+if [ -z "$USERNAME" ]
+then
+    echo "Please provide username"
+    echo "EXAMPLE: ./shell10.sh dhanraj"
+    exit 1
+fi
+
+# Create user with home directory and Bash shell
+useradd -m -s /bin/bash "$USERNAME" || exit 1
+
+# Add user to sudo group
+usermod -aG sudo "$USERNAME" || exit 1
+
+echo "User $USERNAME created successfully"
+echo "Home directory created: /home/$USERNAME"
+echo "User added to sudo group"
+##### to create user without home just keep useradd "$USERNAME"
+## || → Execute command2 only if command1 fails.
+## 1. || (logical OR) means execute the second command only if the first command fails (returns a nonzero exit status).
+## 2. exit 1 terminates the entire script, not just the current command, and returns exit status 1 to indicate failure.
+
+## &&	Execute next command only if previous command succeeds
+   ||	Execute next command only if previous command fails
+   ;	Execute next command regardless of previous command's success or failure
