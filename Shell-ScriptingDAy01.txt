@@ -353,3 +353,13 @@ do
 	 echo "*********************X^X^X*******************"
 	 sleep 3
 	 done
+	 
+	 ###############
+	 
+	 
+	 - for → Starts the loop.
+- r → Variable that stores the current value.
+- in → Introduces the list of values.
+- 1 2 3 → Values assigned to r one at a time.
+- do → Starts the commands to execute.
+- done → Ends the loop.
