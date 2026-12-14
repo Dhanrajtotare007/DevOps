@@ -324,3 +324,26 @@ echo "User added to sudo group"
 ## &&	Execute next command only if previous command succeeds
    ||	Execute next command only if previous command fails
    ;	Execute next command regardless of previous command's success or failure
+   
+   
+ # how to check last commits of git
+ git log -5   (it will show lasta 5 commit)
+ 
+ 
+ 
+ 
+ ########## Loop command ###
+ #! /bin/bash
+
+#running for loop for 3 times
+
+for r in 1 2 3 
+do 
+
+     # see every process on the system
+	 
+	 echo "********************X^X^X*****************"
+	 ps
+	 echo"*********************X^X^X*******************"
+	 sleep 3
+	 done
