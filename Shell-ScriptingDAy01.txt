@@ -291,12 +291,12 @@ else
     fi
 fi
 
-
-
 ####################################
 
 ### you can write script for any service and set cronjob for every 30 min for the service which you wanted to keep 
 running or the service stop automatically....and redirect output to the another file.
+
+
 
 
 ## how to add new user using script
@@ -311,6 +311,8 @@ then
     echo "EXAMPLE: ./shell10.sh dhanraj"
     exit 1
 fi
+
+###############
 
 # Create user with home directory and Bash shell
 useradd -m -s /bin/bash "$USERNAME" || exit 1
