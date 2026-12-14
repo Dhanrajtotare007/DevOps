@@ -291,6 +291,10 @@ else
     fi
 fi
 
+
+
+####################################
+
 ### you can write script for any service and set cronjob for every 30 min for the service which you wanted to keep 
 running or the service stop automatically....and redirect output to the another file.
 
