@@ -385,6 +385,32 @@ echo "$NAME"       - john
 echo "${NAME}!"    - john!
 
 string quote
+
+Command	              Result
+echo $NAME	           john
+"echo ""$NAME"""	   john
+echo `$NAME`	       john: command not found
+echo `date`	           Prints current date
+"echo \"$NAME"``   	   Prints `john`
+
+echo "i am in `pwd`"  -  output i am in /root 
+echo "i am in $(pwd)" -  output i am in /root
+
+
+#### function is shell scripting ###
+ ex1
+ #!/bin/bash
+
+# Define a function
+greet() {
+    echo "Hello, welcome to DevOps!"
+}
+
+# Call the function
+greet
+greet
+
+ex2
  
 
 
