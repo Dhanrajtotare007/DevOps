@@ -371,3 +371,22 @@ do
     echo "Hello $name"
 done
 
+
+###########
+
+
+## Advance concept for experienced devops
+
+variables 
+#! /bin/bash
+NAME="john"   
+echo $NAME         -  john
+echo "$NAME"       - john
+echo "${NAME}!"    - john!
+
+string quote
+ 
+
+
+
+
