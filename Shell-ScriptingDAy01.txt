@@ -450,6 +450,27 @@ check_service nginx
 check_service ssh
 check_service cron
 
+
+
+##### user input at runtime 
+
+In Bash shell scripting, you can provide input at runtime in two ways:
+
+#!/bin/bash
+
+greet() {
+    echo "Hello $1, Welcome to DevOps!"
+}
+
+# Pass script's first argument to the function
+greet "$1"
+
+
+bash function1.sh dhanraj
+
+
+##################
+
  
 
 
