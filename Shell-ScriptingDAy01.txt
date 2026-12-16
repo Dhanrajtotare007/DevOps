@@ -471,6 +471,37 @@ bash function1.sh dhanraj
 
 ##################
 
+#!/bin/bash
+
+greet() {
+    echo "Hello $1, Welcome to DevOps!"
+}
+
+# Ask user for input
+read -p "Enter your name: " NAME
+
+# Call function with user input
+greet "$NAME"
+
+
+bash function1.sh
+Enter your name: dhanraj
+Hello dhanraj, Welcome to DevOps!
+
+
+###### if else
+
+#!/bin/bash
+
+read -p "Enter your age: " AGE
+
+if [ "$AGE" -ge 18 ]
+then
+    echo "You are eligible to vote"
+else
+    echo "You are not eligible to vote"
+fi 
+
  
 
 
