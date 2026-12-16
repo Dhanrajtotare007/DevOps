@@ -57,7 +57,8 @@ IQ. whenever you want to talk with the kubenetes cluster , there is one utility 
 	--> COS - Container Optimized OS with Containerd
 	
 	## IQ. CAN we connect to the nodes directly?
-	ans - No.we can connect with the individual machine but not supposed to be , because we should always connect through cluster.
+	ans - No.we can connect with the individual machine but not supposed to be , because we should always connect 
+	through cluster.
 	
 	Q. What are the major features of Kubernetes?
 	"Kubernetes provides automated deployment, auto-scaling, self-healing, load balancing, rolling updates, rollbacks,
@@ -101,7 +102,7 @@ IQ. whenever you want to talk with the kubenetes cluster , there is one utility 
 	kubectl apply -f qans.yaml
 	
 	## yaml file always starts with ---
-	## yaml file written in  key:value(Q:ans) pair
+	## yaml file written in  key:value(Q:ans) pair 
     ## version v1 is of kubernetes
 	## whatare the componentst in kubernetes we called it as kind (type) here kind is Namespace.
 	## metadate :- info about the kind.
