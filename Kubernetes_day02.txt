@@ -1,6 +1,7 @@
 
 # Q.what are the number of nodes and what is the size of nodes in kubernetes in your company?
-ans:- 11 nodes , 300 pods , size of the nodes are cpu - 8 core, ram - 16gb, disk size - 512gb (per machine , and all nodes will be of same size)
+ans:- 11 nodes , 300 pods , size of the nodes are cpu - 8 core, ram - 16gb, disk size - 512gb (per machine , 
+and all nodes will be of same size)
 
 # architecture of kubernetes 
 diagram at 5:29 
@@ -24,7 +25,8 @@ B) worker node
   iii)services
   iv) deployment
   
-  applications will be running as pods in kubernetes , inside the pods there will be containers 1 or more, volumns 1 or more,
+  applications will be running as pods in kubernetes , inside the pods there will be containers 1 or more, volumns 1 
+  or more,
   running application in kubernetes is called as pod.
   
   ## inshort 
@@ -56,7 +58,8 @@ B) worker node
   
   #Q. what is blue-green in kubernetes..?
   Blue-Green Deployment in Kubernetes is a deployment strategy where we maintain two identical environments 
-  (Blue and Green) and switch user traffic from the old version to the new version after confirming that the new version is working correctly.
+  (Blue and Green) and switch user traffic from the old version to the new version after confirming that the
+  new version is working correctly.
 The main purpose is to achieve zero or minimal downtime and easy rollback during application updates.
   Blue-Green = Deploy separately, test separately, switch traffic, and roll back easily.
   
@@ -70,10 +73,12 @@ The main purpose is to achieve zero or minimal downtime and easy rollback during
   Q. explain kubernetes architecture....? most asked question.
   
   kubectl cluster-info  :- show cluster info
-  kubectl run nginx --image=nginx:1.16 :- it will create a nginx pod , unlike docker we have to specify image version explicitly.
+  kubectl run nginx --image=nginx:1.16 :- it will create a nginx pod , unlike docker we have
+  to specify image version explicitly.
   kubectl get pod :- see running pods in kubectl.
   # after running the pod you can expose it through UI 
-  go to the cluster - workload - click on running app - click on expose - select service type load balancer - a service will be created
+  go to the cluster - workload - click on running app - click on expose - select service type load balancer 
+  - a service will be created
   - it will take 30sec - you can check ext ip by running command 
   kubectl get svc  :- shows running services 
   kubectl get svc -w :- continuosely monitor the service live.
@@ -81,7 +86,8 @@ The main purpose is to achieve zero or minimal downtime and easy rollback during
   
   kubectl logs nginx :- shows logs of app
   
-  kubectl describe po nginx :- shows detail info about the pod. it helps troubleshooting when pods fail running. (Error: ImagePullBackOff)
+  kubectl describe po nginx :- shows detail info about the pod. it helps troubleshooting when pods fail running. 
+  (Error: ImagePullBackOff)
   
   ## 
   
@@ -89,23 +95,19 @@ The main purpose is to achieve zero or minimal downtime and easy rollback during
   
   ##Q. what are kuernetes 4 services
   "Kubernetes provides four Service types: ClusterIP, NodePort, LoadBalancer and ExternalName. 
-  These services provide different ways to expose applications and enable communication inside or outside the Kubernetes cluster.
-  kube-proxy implements Service networking for the first three in typical kube-proxy-based clusters, while ExternalName works through DNS.
+  These services provide different ways to expose applications and enable communication inside or outside 
+  the Kubernetes cluster.
+  kube-proxy implements Service networking for the first three in typical kube-proxy-based clusters, 
+  while ExternalName works through DNS.
   
   Service type	Explanation	Example
 1. ClusterIP	Exposes an application internally within the cluster.	Backend communication
-2. NodePort	Exposes an application through a port on every node's IP address.	Access application using NodeIP:Port
+2. NodePort	   Exposes an application through a port on every node's IP address.	Access application using NodeIP:Port
 3. LoadBalancer	Exposes an application externally using a cloud provider's load balancer.	Public application access
-4. ExternalName	Maps a Kubernetes Service to an external DNS name.	Access an external database using a Kubernetes service name
+4. ExternalName	Maps a Kubernetes Service to an external DNS name.	Access an external database using a Kubernetes
+ service name
 
 
-
-
-
-
-
-  
-  
   
 
   
