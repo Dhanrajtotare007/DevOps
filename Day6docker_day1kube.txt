@@ -68,7 +68,8 @@ IQ. whenever you want to talk with the kubenetes cluster , there is one utility 
 	
 	
 	Q. why kubernetes is an orchetration tool?
-	Kubernetes is called a container orchestration tool because it automates the deployment, scheduling, scaling, networking, 
+	Kubernetes is called a container orchestration tool because it automates the deployment, scheduling, scaling, 
+	networking, 
 	load balancing, monitoring, and management 
 	of containerized applications across a cluster of machines. 
 	It also provides self-healing capabilities to maintain the desired state of applications.
