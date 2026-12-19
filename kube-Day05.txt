@@ -47,7 +47,7 @@ based on the observed metrics and target utilization.
 desired replicas = current replicas * [current metrict/target metrics]
 
 
-## HPA - horizantal pod autoscalling practical.....
+## HPA - horizantal pod autoscalling practical....
 create a cluster
 Steps
  1.create new folder - mkdir folder name
