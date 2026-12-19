@@ -206,9 +206,11 @@ solutions - verify ingress configuration, check SSL/TLS Certificates.
   ## what are kubernetes jobs..?
   A Kubernetes Job is a Kubernetes workload resource used to 
   execute a task or batch process until it completes successfully. 
-  It creates one or more Pods to perform the task and ensures that the required number of successful completions is achieved.
+  It creates one or more Pods to perform the task and ensures that the required number of successful completions is 
+  achieved.
 
-Unlike a Deployment, which continuously maintains running Pods, a Job runs a finite task and terminates once the task is completed.
+Unlike a Deployment, which continuously maintains running Pods, a Job runs a finite task and terminates once 
+the task is completed.
   
   use cases of jobs 
 Database backup.
