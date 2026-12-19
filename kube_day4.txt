@@ -58,7 +58,8 @@ and cross-project changes by maintaining related projects in a centralized repos
 
 ## Q: What is the difference between kubectl create and kubectl apply?
 
-kubectl create is an imperative command used to create Kubernetes resources. If the resource already exists, it throws an error.
+kubectl create is an imperative command used to create Kubernetes resources. If the resource already exists, 
+it throws an error.
 
 kubectl apply is a declarative command used to create or update Kubernetes resources based on configuration files. 
 It compares the desired configuration with the existing resource and applies the necessary changes.
@@ -72,7 +73,8 @@ steps
 2. create a folder using mkdir foldername
 3. verify folder created - ls
 4. go inside the folder - cd folder name 
-5. clone git repo of googlecloude demo micro service - git clone https://github.com/GoogleCloudPlatform/microservices-demo/tree/main
+5. clone git repo of googlecloude demo micro service -
+ git clone https://github.com/GoogleCloudPlatform/microservices-demo/tree/main
 6. go to the relese folder because thats where thekubernetes-manifests.yaml file is placed. using cd 
 7. create deployment - kubectl apply -f kubernetes-manifests.yaml
 8. containers will be created, services will be created and your all service applications will be deployed.
@@ -80,9 +82,12 @@ steps
 10. copy the external ip of frontend and run it in your browser  
 
 
-# if you delete particular pod and there are min 3 replicas set, the deployment always maintain 3 pods and  the service will not affect
-but there is only one desired pod and it get crash or delete , in next 30 sec deployment creates new pod and replace it, so the 
-service only get affected for that 30sec, but except that service rest application will work properly, i.e. payment service and frontend.
+# if you delete particular pod and there are min 3 replicas set, the deployment always maintain 3 pods and 
+ the service will not affect
+but there is only one desired pod and it get crash or delete , in next 30 sec deployment creates new pod and 
+replace it, so the 
+service only get affected for that 30sec, but except that service rest application will work properly, 
+i.e. payment service and frontend.
 this is the reason the service rarly gets down.
 
 # if a deployment is delete for particular service , whole service will be down until we redeploy it.
