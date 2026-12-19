@@ -265,7 +265,6 @@ Enable Kubernetes encryption at rest and apply proper RBAC restrictions to prote
 
 
 
-
 		
    
  
