@@ -129,7 +129,6 @@ or kubectl describe ingress.
 # verify Service connectivity - Use kubectl describe service <service-name> to confirm endpoints , selectors 
   and pod labels are correctly cofigured.
 
-  
 IQ. one kind is running i.e. pod or deployment something is running and you want to see the .yaml code ,
  how would you do that?
 ans:- we can do this through UI 
