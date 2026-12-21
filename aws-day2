@@ -1,0 +1,21 @@
+aws-day2
+
+
+Interview Question: How did you maintain HA and DR in your previous project?
+Answer (DevOps Engineer – 5 Years Experience):
+
+"In my previous project, we maintained High Availability (HA) and Disaster Recovery (DR) using AWS services
+ to minimize downtime and ensure business continuity.
+
+For High Availability (HA):
+- We deployed our application across multiple Availability Zones within the same AWS Region.
+- We used an Application Load Balancer (ALB) to distribute incoming traffic across healthy EC2 instances.
+- We configured Auto Scaling Groups (ASG) to automatically scale instances based on CPU utilization and traffic.
+- We used Amazon RDS Multi-AZ for database high availability and automatic failover.
+- We monitored infrastructure using Amazon CloudWatch and configured alarms for critical issues.
+For Disaster Recovery (DR):
+- We configured automated RDS backups and snapshots.
+- We replicated critical backups to a secondary AWS Region.
+- We stored important application data in Amazon S3 with versioning and cross-region replication, where required.
+- We maintained infrastructure configurations using Terraform, allowing us to recreate infrastructure in another Region.
+- We periodically tested backup restoration and disaster recovery procedures.
