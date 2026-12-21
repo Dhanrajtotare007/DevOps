@@ -20,6 +20,19 @@ of hardcoding AWS credentials.
 We follow the principle of least privilege, granting only the permissions required to perform specific tasks
 
 
+### horizantal scalling and vertical scalling?
+
+horizantal scalling implies distributed systems.
+this is very comman for web applications/modern applications
+
+vertical scalability is very comman for non distributed systems, such as a database.
+
+
+### down scalling / cool down /
+cooling period is of 60sec generally , after that it start down scalling or if cpu utilization is less that 25%
+same happense at the time of up scalling 
+
+
 
 
 
