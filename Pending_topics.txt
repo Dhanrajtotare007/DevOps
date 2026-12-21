@@ -1,5 +1,11 @@
 
- git status  && git add . &&  git commit -m "updated"  && git push && git status
+0. aws
+1. Linux troublshooting
+2. python automation
+3. gitlab
+4. hands on practicle
+5. kodeclaud
+
 
 dig
 

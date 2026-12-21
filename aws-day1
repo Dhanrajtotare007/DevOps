@@ -1,0 +1,10 @@
+
+
+What is the difference between Root User and IAM User in AWS?
+
+"The Root User is the original AWS account identity with complete administrative access. 
+An IAM User is an identity created within an AWS account and receives permissions through IAM policies. 
+For security, we avoid using the Root User for daily operations and follow the principle of least privilege.
+
+
+
