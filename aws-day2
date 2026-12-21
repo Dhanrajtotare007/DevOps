@@ -19,3 +19,18 @@ For Disaster Recovery (DR):
 - We stored important application data in Amazon S3 with versioning and cross-region replication, where required.
 - We maintained infrastructure configurations using Terraform, allowing us to recreate infrastructure in another Region.
 - We periodically tested backup restoration and disaster recovery procedures.
+
+
+
+- HA = Keep the application running.
+- DR = Restore the application after a disaster.
+
+
+### What is Route 53 DNS Failover in AWS?
+Amazon Route 53 DNS Failover is a feature that automatically redirects DNS traffic from a primary application endpoint 
+to a secondary (backup) endpoint when the primary becomes unhealthy or unavailable.
+
+
+
+RTO	Recovery Time Objective – maximum acceptable recovery time,How quickly can we recover?
+RPO	Recovery Point Objective – maximum acceptable data loss measured in time,How much data can we afford to lose?
