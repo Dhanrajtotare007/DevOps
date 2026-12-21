@@ -1,10 +1,25 @@
 
 
-What is the difference between Root User and IAM User in AWS?
+IQ.What is the difference between Root User and IAM User in AWS?
 
 "The Root User is the original AWS account identity with complete administrative access. 
 An IAM User is an identity created within an AWS account and receives permissions through IAM policies. 
 For security, we avoid using the Root User for daily operations and follow the principle of least privilege.
+
+IQ. what is roles and policies in aws?
+In AWS, we use IAM Roles and Policies to manage access to cloud resources securely.
+
+An IAM Role is an identity that provides temporary credentials to authorized users, applications, or AWS services.
+
+An IAM Policy is a JSON document that defines permissions, such as which AWS services and resources can be 
+accessed and what actions can be performed.
+
+In our DevOps environment, we use IAM roles for EC2 instances, Lambda functions, and CI/CD pipelines instead 
+of hardcoding AWS credentials.
+
+We follow the principle of least privilege, granting only the permissions required to perform specific tasks
+
+
 
 
 
