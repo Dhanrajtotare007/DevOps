@@ -101,7 +101,8 @@ Remember:
 how to creat instance in aws
 
 ec2-launch-instance- give name - select os - (always take verified os)- select instance type
-- select key pair(useful cli log in) - Network - firewall security groups - create security group -allos ssh , http, https traffic
+- select key pair(useful cli log in) - Network - firewall security groups - create security group -allos ssh ,
+ http, https traffic
 - set size (root location) you can add another driver EBS - Elastic block storage (mount point)- 
 
 
