@@ -20,8 +20,6 @@ For Disaster Recovery (DR):
 - We maintained infrastructure configurations using Terraform, allowing us to recreate infrastructure in another Region.
 - We periodically tested backup restoration and disaster recovery procedures.
 
-
-
 - HA = Keep the application running.
 - DR = Restore the application after a disaster.
 
