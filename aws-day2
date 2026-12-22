@@ -36,7 +36,7 @@ RTO	Recovery Time Objective – maximum acceptable recovery time,How quickly can
 RPO	Recovery Point Objective – maximum acceptable data loss measured in time,How much data can we afford to lose?
 
 
-What is an AMI in AWS?
+## What is an AMI in AWS?
 AMI (Amazon Machine Image) is a preconfigured template used to launch EC2 instances in AWS. It contains  
 the operating system, required software, and configuration needed to start a virtual machine.
 Interview-ready answer (5 years DevOps experience)
@@ -59,8 +59,70 @@ Suppose you have an e-commerce application running on EC2.
 Benefit: Every new EC2 instance starts with the same predefined environment, reducing manual configuration 
 and deployment time.
 
-Common interview follow-up
+## Common interview follow-up
 Q: What is the difference between an AMI and an EC2 instance?
 - AMI: A template used to create virtual machines.
 - EC2 instance: A running or stopped virtual machine launched using an AMI.
 Remember: AMI = Template | EC2 = Virtual Machine.
+note:- AMIs (Amazon Machine Images) are region-specific in AWS.
+
+## What is CDN in AWS?
+CDN (Content Delivery Network) is a network of geographically distributed servers that 
+delivers website content to users from locations closer to them, 
+reducing latency and improving website performance.
+
+In AWS, the CDN service is called Amazon CloudFront.
+Interview-ready answer (5 years DevOps experience)
+"CDN stands for Content Delivery Network. In AWS, we use Amazon CloudFront as a CDN service 
+to deliver static and dynamic content with low latency.
+
+CloudFront caches frequently accessed content, such as images, CSS, JavaScript, and videos, 
+at edge locations closer to users. This reduces the load on origin servers and improves application performance.
+
+## Benefits of AWS CloudFront
+- Low latency: Delivers content from nearby edge locations.
+- High performance: Reduces repeated requests to origin servers.
+- Security: Integrates with AWS WAF and AWS Shield.
+- Scalability: Handles large volumes of traffic globally.
+- Cost optimization: Can reduce origin bandwidth and processing costs, depending on traffic patterns.
+
+## CloudFront edge caching
+CloudFront edge caching means storing copies of frequently requested content at edge locations closer to end users. 
+When a user requests content for the first time and it is not cached, 
+CloudFront fetches it from the origin server and can cache it based on the cache policy. 
+Subsequent requests can be served directly from the edge cache, reducing latency, origin load, and bandwidth usage."
+
+Remember:
+- Cache Hit: Content available in cache → faster response.
+- Cache Miss: Content unavailable in cache → fetch from origin.
+- TTL: Duration for which cached content is considered fresh.
+
+
+how to creat instance in aws
+
+ec2-launch-instance-give name - select os - (always take verified os)- select instance type
+- select key pair(useful cli log in) - Network - firewall security groups - create security group -allos ssh , http, https traffic
+- set size (root location) you can add another driver EBS - Elastic block storage (mount point)- 
+
+
+Practical 1  
+launch windows instance and connect 
+
+launch instance - name - os windows - select ami - instance type- create key - give key name - 
+ RSA .pem (.pem for windown only)- create key pair - save downloaded .pemkeyfile - network can be default
+ - firewall security groups - create security group -allos ssh , http, https traffic - configure storage 
+- file system none - launch instance - go to instances - select instance - connect - RDP(Remote Desktop Protocol)  
+get windows password - upload private key - Decrypt password - copy password and save somewhere
+ - open remote desktop connection - enter public dns - put user name as Administrator - paste password - connect.
+ 
+ 
+## short way to connect 
+1. Open or install a remote desktop client
+2. Download the RDP shortcut file
+3. Open the RDP client and run the shortcut file
+4. Retrieve password
+5. Enter username and password
+6. Connect
+
+
+x5%$r?=j%BjZ(NavghR-WgAs.rI9O0Li
