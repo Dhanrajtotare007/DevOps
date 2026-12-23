@@ -1,1 +1,7 @@
 aws-day03
+
+
+Edge Locations
+Edge Locations are infrastructure facilities located closer to end users to deliver content faster and reduce latency.
+
+They are commonly used by Amazon CloudFront.
