@@ -34,16 +34,12 @@ RPO	Recovery Point Objective – maximum acceptable data loss measured in time,H
 ## What is an AMI in AWS?
 AMI (Amazon Machine Image) is a preconfigured template used to launch EC2 instances in AWS. It contains  
 the operating system, required software, and configuration needed to start a virtual machine.
-Interview-ready answer (5 years DevOps experience)
-"An AMI stands for Amazon Machine Image. It is a template used to create EC2 instances in AWS. It contains 
-the operating system, software packages, and configurations required to launch an instance.
 
-In our project, we used custom AMIs to launch EC2 instances with predefined application dependencies and 
-configurations, ensuring consistency across environments."
 Types of AMIs
 1. AWS-provided AMI: Amazon Linux, Ubuntu, Windows Server, etc.
 2. Custom AMI: Created from an existing EC2 instance with installed software and configurations.
 3. Marketplace AMI: Preconfigured images provided by third-party vendors.
+
 Real-time project example
 Suppose you have an e-commerce application running on EC2.
 1. Launch an EC2 instance using an Ubuntu AMI.

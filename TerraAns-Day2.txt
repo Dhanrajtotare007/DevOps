@@ -343,7 +343,8 @@ Once the application is completed, resources are immediately available.
 
 ## **2. Terraform Refresh**
 
-The Terraform `refresh` command is used to reconcile the state Terraform knows about (via its state file) with the real-world infrastructure.
+The Terraform `refresh` command is used to reconcile the state Terraform knows about (via its state file) with the 
+real-world infrastructure.
 
 This does not modify infrastructure but does modify the state file.
 
@@ -370,11 +371,13 @@ You can remove the resource block from the configuration and run `terraform appl
 
 ### **1.&#x20;**`.terraform`**&#x20;Folder**
 
-The `.terraform` folder is created during the `terraform init` process and contains all providers that were required and installed to create/amend the infrastructure.
+The `.terraform` folder is created during the `terraform init` process and contains all providers 
+that were required and installed to create/amend the infrastructure.
 
 ### **2.&#x20;**`.terraform.lock.hcl`**&#x20;File**
 
-The `.terraform.lock.hcl` file is also created during the `terraform init` process and is used to track dependency locks based on the providers, modules, and current configuration.
+The `.terraform.lock.hcl` file is also created during the `terraform init` process and is used to 
+track dependency locks based on the providers, modules, and current configuration.
 
 ### **3.&#x20;**`terraform.tfstate`**&#x20;File**
 
@@ -406,9 +409,12 @@ For example, to build a network environment, then deploy a web server and then a
 
 # **Terraform Cloud**
 
-**Terraform Cloud (TFC)** is a free-to-use, self-service SaaS platform that extends the capabilities of the open-source Terraform CLI and adds collaboration and automation features.
+**Terraform Cloud (TFC)** is a free-to-use, self-service SaaS platform that extends the capabilities of the 
+open-source Terraform CLI and adds collaboration and automation features.
 
-The remote backend stores Terraform state and may be used to run operations in Terraform Cloud. When using full remote operations, commands like `terraform plan` or `terraform apply` can be executed in Terraform Cloud's run environment, with log output streaming to the local terminal.
+The remote backend stores Terraform state and may be used to run operations in Terraform Cloud. 
+When using full remote operations, commands like `terraform plan` or `terraform apply` 
+can be executed in Terraform Cloud's run environment, with log output streaming to the local terminal.
 
 Sentinel is an embedded policy-as-code framework integrated with HashiCorp Enterprise products.
 
@@ -458,7 +464,8 @@ Use outputs to expose values that are useful for other Terraform configurations 
 
 **Modules:** Encapsulate infrastructure components into modules for reusability.
 
-Modules are a critical component of production-grade Terraform configurations. They give infrastructure developers the ability to split infrastructure services into separate components.
+Modules are a critical component of production-grade Terraform configurations. They give infrastructure developers 
+the ability to split infrastructure services into separate components.
 
 Modules separate pieces of the infrastructure into reusable, testable units.
 
@@ -485,11 +492,11 @@ You may wish to look into managed platforms like Terraform Cloud and Enterprise 
  
  ## Other important Terraform workspace commands
 Command	Purpose
-terraform workspace list	List all workspaces
-terraform workspace new dev	Create and switch to dev
-terraform workspace select dev	Switch to existing dev
-terraform workspace show	Display active workspace
-terraform workspace delete dev	Delete an inactive, empty workspace
+terraform workspace list	       List all workspaces
+terraform workspace new dev	       Create and switch to dev
+terraform workspace select         dev	Switch to existing dev
+terraform workspace show	       Display active workspace
+terraform workspace delete dev	    Delete an inactive, empty workspace
 terraform workspace select default	Switch to default workspace
 
 
@@ -510,7 +517,7 @@ state files using the same Terraform configuration. Each workspace maintains its
 3. variables.tf	     Declares input variables to make Terraform configurations dynamic, flexible, and reusable.
 
 4. terraform.tfvars	 Provides actual values for input variables declared in variables.tf, 
-                     allowing customization without modifying the main configuration.
+                     allowing customization without modifying the main configuration.  
 					 
 5. outputs.tf	     Defines output values to display or expose important information 
                      about the infrastructure, such as instance IDs, public IP addresses, or VPC IDs.
