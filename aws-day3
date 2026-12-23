@@ -5,3 +5,13 @@ Edge Locations
 Edge Locations are infrastructure facilities located closer to end users to deliver content faster and reduce latency.
 
 They are commonly used by Amazon CloudFront.
+
+
+What is AWS Global Infrastructure?
+
+AWS Global Infrastructure is a globally distributed network of Regions, Availability Zones, data centers and Edge Locations interconnected through high-speed networks. Each Region consists of multiple isolated Availability Zones, and each Availability Zone consists of one or more data centers. It helps us design highly available, scalable, fault-tolerant and low-latency applications.
+
+Remember these three concepts for interviews:
+- Multi-AZ → High Availability (HA)
+- Multi-Region → Disaster Recovery (DR) and global availability
+- Edge Locations → Low Latency and faster content delivery
