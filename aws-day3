@@ -69,9 +69,12 @@ applications.
 
 ### type of storage in aws
 EBS – Elastic Block Store:-  is a persistent block storage service used as a virtual hard disk for EC2 instances.
+                               gp3 in EBS stands for General Purpose SSD (third generation).
 
 EFS – Elastic File System:-  is a managed, scalable file storage service that allows multiple instances to access a 
 shared file system simultaneously.
 
 S3 – Simple Storage Service:- is a highly scalable object storage service used to store and retrieve files, backups,
  logs and static content as objects inside buckets.
+ 
+ 
