@@ -3,15 +3,75 @@ aws-day03
 
 Edge Locations
 Edge Locations are infrastructure facilities located closer to end users to deliver content faster and reduce latency.
-
 They are commonly used by Amazon CloudFront.
 
 
-What is AWS Global Infrastructure?
+## What is AWS Global Infrastructure?
 
-AWS Global Infrastructure is a globally distributed network of Regions, Availability Zones, data centers and Edge Locations interconnected through high-speed networks. Each Region consists of multiple isolated Availability Zones, and each Availability Zone consists of one or more data centers. It helps us design highly available, scalable, fault-tolerant and low-latency applications.
+AWS Global Infrastructure is a globally distributed network of Regions, Availability Zones, 
+data centers and Edge Locations interconnected through high-speed networks. Each Region consists
+ of multiple isolated Availability Zones, and each Availability Zone consists of one or more data centers. 
+ It helps us design highly available, scalable, fault-tolerant and low-latency applications.
 
 Remember these three concepts for interviews:
 - Multi-AZ → High Availability (HA)
 - Multi-Region → Disaster Recovery (DR) and global availability
 - Edge Locations → Low Latency and faster content delivery
+- Region → Geographical deployment
+- Availability Zone → High availability and fault tolerance
+- Local Zone → Low-latency application processing
+CloudFront PoP = Edge Location
+
+
+
+#### ## AWS Services – Quick Reference Notes
+
+1. EC2 (Elastic Compute Cloud) – Virtual servers in the cloud with control over the operating system, runtime, 
+ applications and network configuration.
+
+2. S3 (Simple Storage Service) – Highly scalable object storage used for files, backups, logs, images and static 
+website hosting.
+
+3. RDS (Relational Database Service) – A managed relational database service that simplifies database provisioning, 
+backups, patching and maintenance.
+
+4. DynamoDB – A fully managed, serverless NoSQL database designed for high scalability and low-latency performance.
+
+5. VPC (Virtual Private Cloud) – A logically isolated virtual network within AWS where you can launch and manage 
+resources.
+
+6. IAM (Identity and Access Management) – Manages identities, authentication, permissions and access to AWS resources.
+
+7. Lambda – A serverless compute service that runs code without requiring you to provision or manage servers.
+
+8. API Gateway – A fully managed service for creating, publishing, securing, monitoring and managing APIs.
+
+9. CloudFront – A Content Delivery Network (CDN) that delivers content globally with low latency through edge locations.
+
+10. SQS (Simple Queue Service) – A managed message queuing service used to decouple application components and 
+enable asynchronous communication.
+
+11. SNS (Simple Notification Service) – A managed publish/subscribe messaging service used to deliver messages
+ and notifications to multiple subscribers.
+
+12. CloudWatch – A monitoring and observability service used to collect metrics, logs and configure alarms.
+
+13. CloudTrail – An auditing service that records AWS account activity and API calls.
+
+14. CloudFormation – An Infrastructure as Code (IaC) service used to provision and manage AWS resources through templates.
+
+15. EKS (Elastic Kubernetes Service) – A managed Kubernetes service used to deploy, manage and scale containerized 
+applications.
+
+16. Step Functions – A serverless workflow orchestration service used to coordinate AWS services and application tasks.
+
+
+
+### type of storage in aws
+EBS – Elastic Block Store:-  is a persistent block storage service used as a virtual hard disk for EC2 instances.
+
+EFS – Elastic File System:-  is a managed, scalable file storage service that allows multiple instances to access a 
+shared file system simultaneously.
+
+S3 – Simple Storage Service:- is a highly scalable object storage service used to store and retrieve files, backups,
+ logs and static content as objects inside buckets.
