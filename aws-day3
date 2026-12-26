@@ -118,10 +118,14 @@ Availability Zones. It helps achieve high availability, scalability, improved pe
 
 load balancer practicle 
 
-create two or more instance 
+create two or more instance - connect to moboxterm - install nginx - start nginx - edit index.html - paste some html code
+- do this for all created instances - copy paste public ip and verify if nginx is up and running with new html code. 
 
 laod balancing - Load balancer - create load balancer - select load balancer i.e. classic load balancer
-- 
+- create - give load balancer name - scheme internet facing - networkmapping same as instances - availability zone same as
+instances - security group same as instances sec group - select port no. as per application listening port - set health check up 
+- set up advance health check up - add instances - set up attributes- create load balancer - it will take couple of min -
+click on load balancer - copy dns name - paste in in browser - keep refreshing - you can see it send req to both the instances. 
  
  
  
