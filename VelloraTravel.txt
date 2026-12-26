@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Velora Travel | Luxury International Tours</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==============================
+           GLOBAL STYLES
+        ============================== */
+
+        :root {
+            --primary: #142f34;
+            --gold: #d5b47c;
+            --cream: #fcfaf6;
+            --white: #ffffff;
+            --gray: #526363;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--primary);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            line-height: 1.05;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            width: 87%;
+            max-width: 1550px;
+            margin: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 17px 32px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-light {
+            background: #fffaf0;
+            color: var(--primary);
+        }
+
+        .btn-dark {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 45px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* ==============================
+           NAVIGATION
+        ============================== */
+
+        header {
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            letter-spacing: 4px;
+            line-height: 1;
+        }
+
+        .logo-text small {
+            display: block;
+            text-align: center;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-top: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 38px;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .nav-btn {
+            border: 1px solid rgba(255,255,255,0.8);
+            padding: 13px 27px;
+            border-radius: 40px;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+        }
+
+        /* ==============================
+           HERO SECTION
+        ============================== */
+
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            min-height: 80svh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #173944;
+            color: white;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 57%;
+            transition: opacity 0.5s;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(3,26,38,0.68),
+                    rgba(4,30,42,0.32) 45%,
+                    rgba(11,33,39,0.03) 80%
+                ),
+                linear-gradient(
+                    180deg,
+                    rgba(6,26,38,0.55),
+                    transparent 40%,
+                    rgba(2,21,30,0.50)
+                );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding-top: 165px;
+            padding-bottom: 145px;
+        }
+
+        .hero-content .eyebrow {
+            color: #fff1d6;
+        }
+
+        .hero h1 {
+            font-size: clamp(65px, 7.8vw, 135px);
+            letter-spacing: -3px;
+            line-height: 0.95;
+            margin-bottom: 26px;
+        }
+
+        .hero h1 em {
+            color: #fff4df;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+
+        .hero-bottom {
+            position: absolute;
+            bottom: 38px;
+            left: 6.5%;
+            right: 6.5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 3;
+        }
+
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .slider-btn {
+            height: 46px;
+            width: 46px;
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 50%;
+            font-size: 28px;
+            transition: 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .progress {
+            width: 110px;
+            background: rgba(255,255,255,0.4);
+            height: 2px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: white;
+            width: 25%;
+            transition: width 0.5s;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        /* ==============================
+           TOUR PACKAGES
+        ============================== */
+
+        .packages {
+            padding: 65px 0 100px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(40px, 4.5vw, 70px);
+            letter-spacing: -2px;
+        }
+
+        .view-all {
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 5px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filters[hidden] {
+            display: none;
+        }
+
+        .filter-btn {
+            padding: 11px 23px;
+            border: 1px solid #d3d8d5;
+            border-radius: 40px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
+        }
+
+        .tour-card {
+            position: relative;
+            height: 450px;
+            border-radius: 9px;
+            overflow: hidden;
+            background: var(--primary);
+            color: white;
+        }
+
+        .tour-card img {
+            height: 100%;
+            transition: transform 0.8s;
+        }
+
+        .tour-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .tour-details {
+            position: absolute;
+            inset: 0;
+            color: white;
+            padding: 30px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            width: 100%;
+            background: linear-gradient(
+                transparent 35%,
+                rgba(3,22,28,0.90)
+            );
+        }
+
+        .tour-country {
+            color: #ffe7bb;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .tour-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .tour-price {
+            font-size: 15px;
+        }
+
+        .favorite {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 50%;
+            color: white;
+            background: rgba(0,0,0,0.16);
+            backdrop-filter: blur(10px);
+            font-size: 24px;
+            transition: 0.3s;
+        }
+
+        .favorite:hover,
+        .favorite.selected {
+            background: white;
+            color: #b14545;
+        }
+
+        /* ==============================
+           ABOUT US
+        ============================== */
+
+        .about {
+            padding: 100px 0;
+            background: #efeee6;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9%;
+            align-items: center;
+        }
+
+        .about img {
+            height: 550px;
+            border-radius: 8px;
+        }
+
+        .about h2 {
+            font-size: clamp(46px, 4.5vw, 75px);
+            margin-bottom: 25px;
+        }
+
+        .about p:not(.eyebrow) {
+            font-size: 17px;
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .about .eyebrow {
+            color: #8a6032;
+        }
+
+        /* ==============================
+           TRAVEL JOURNAL
+        ============================== */
+
+        .journal {
+            padding: 95px 0;
+        }
+
+        .journal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
+        }
+
+        .journal-card {
+            text-align: left;
+        }
+
+        .journal-image {
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .journal-card img {
+            height: 280px;
+            transition: 0.6s;
+        }
+
+        .journal-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .journal-card small {
+            display: block;
+            color: #8a6032;
+            letter-spacing: 2px;
+            margin: 20px 0 12px;
+            text-transform: uppercase;
+        }
+
+        .journal-card h3 {
+            font-size: 34px;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            color: white;
+            background: var(--primary);
+            padding: 75px 0 30px;
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 55px;
+            border-bottom: 1px solid #ffffff40;
+        }
+
+        .footer-top h2 {
+            font-size: clamp(50px, 6vw, 95px);
+        }
+
+        .footer-top em {
+            color: #f5dbaf;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding-top: 35px;
+            font-size: 14px;
+            color: #c4d2ce;
+        }
+
+        /* ==============================
+           POPUPS AND FORMS
+        ============================== */
+
+        dialog {
+            margin: auto;
+            width: min(92%, 620px);
+            max-height: 90vh;
+            border: none;
+            border-radius: 15px;
+            background: var(--cream);
+            color: var(--primary);
+            overflow: auto;
+        }
+
+        dialog::backdrop {
+            background: rgba(0,20,30,0.68);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            padding: 35px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 25px;
+            z-index: 2;
+        }
+
+        .modal-image {
+            height: 250px;
+        }
+
+        .modal-content h2 {
+            font-size: 45px;
+            margin-bottom: 18px;
+        }
+
+        .modal-content p {
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        .modal-content ul {
+            padding-left: 22px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 16px 0;
+        }
+
+        input, select, textarea {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 7px;
+            border: 1px solid #ced6d3;
+            margin-top: 7px;
+            background: white;
+            color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 1000px) {
+
+            nav {
+                gap: 20px;
+            }
+
+            .tour-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .tour-card {
+                height: 390px;
+            }
+
+            .about-grid {
+                gap: 5%;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                height: 80px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                background: var(--cream);
+                top: 80px;
+                left: 6.5%;
+                right: 6.5%;
+                padding: 25px;
+                border-radius: 10px;
+                color: var(--primary);
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: clamp(52px, 10vw, 80px);
+                letter-spacing: -2px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-image {
+                object-position: 63% center;
+            }
+
+            .about-grid,
+            .journal-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about img {
+                height: 400px;
+            }
+
+            .footer-top {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .progress {
+                width: 45px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .tour-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            .logo svg {
+                width: 40px;
+            }
+
+            .hero-content {
+                padding-top: 145px;
+                padding-bottom: 140px;
+            }
+
+            .hero h1 {
+                font-size: 14vw;
+            }
+
+            .hero-overlay {
+                background: linear-gradient(
+                    90deg,
+                    rgba(3,26,38,0.72),
+                    rgba(3,26,38,0.32)
+                );
+            }
+
+            .hero-bottom {
+                bottom: 28px;
+            }
+
+            .slider-controls {
+                gap: 8px;
+            }
+
+            .slider-btn {
+                height: 38px;
+                width: 38px;
+            }
+
+            .progress {
+                display: none;
+            }
+
+            .location {
+                font-size: 13px;
+            }
+
+            .section-header h2 {
+                font-size: 36px;
+            }
+
+            .section-header {
+                flex-wrap: wrap;
+            }
+
+            .packages,
+            .about,
+            .journal {
+                padding: 55px 0;
+            }
+
+            .tour-card {
+                height: 400px;
+            }
+
+            .modal-content {
+                padding: 27px;
+            }
+
+            .modal-content h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+
+                <svg viewBox="0 0 64 58"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <path d="M2 34H62 M18 34a14 14 0 0 1 28 0"/>
+                    <path d="M32 2v13 M4 28l9 2 M60 28l-9 2
+                             M7 19l9 5 M57 19l-9 5
+                             M13 13l6 7 M51 13l-6 7
+                             M22 7l4 9 M42 7l-4 9"/>
+
+                    <path d="M6 40q12-5 26 0t26 0
+                             M12 47q10-4 20 0t20 0
+                             M21 53q6-3 11 0t11 0"/>
+
+                </svg>
+
+                <div class="logo-text">
+                    VELORA
+                    <small>TRAVEL</small>
+                </div>
+
+            </a>
+
+            <nav id="navigation">
+                <a href="#home">Home</a>
+                <a href="#packages">Destinations</a>
+                <a href="#packages" onclick="showAllTours()">Tour Packages</a>
+                <a href="#about">Our Story</a>
+                <a href="#journal">Journal</a>
+                <button onclick="openPlanner()">Contact Us</button>
+            </nav>
+
+            <button class="nav-btn" onclick="openPlanner()">
+                Plan a Trip
+            </button>
+
+            <button class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    onclick="toggleMenu(this)">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <img
+                id="heroImage"
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1660587624398-aa9ce06fd3f6?auto=format&fit=crop&w=2400&q=85"
+                alt="Positano on the Amalfi Coast in Italy"
+            >
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+
+                <p class="eyebrow">Bespoke Luxury Travel</p>
+
+                <h1>
+                    The world,<br>
+                    <em>tailored to you.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Private journeys and handpicked stays around the globe,
+                    thoughtfully designed by our Boston travel specialists.
+                </p>
+
+                <a href="#packages" class="btn btn-light">
+                    Explore Journeys
+                </a>
+
+            </div>
+
+            <div class="hero-bottom">
+
+                <div class="slider-controls">
+
+                    <button class="slider-btn"
+                            onclick="changeSlide(-1)"
+                            aria-label="Previous destination">
+                        ‹
+                    </button>
+
+                    <button class="slider-btn"
+                            onclick="changeSlide(1)"
+                            aria-label="Next destination">
+                        ›
+                    </button>
+
+                    <span id="slideNumber">01</span>
+
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <span>04</span>
+
+                </div>
+
+                <div class="location">
+
+                    <svg width="19" height="19"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+
+                        <path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.8"/>
+
+                    </svg>
+
+                    <span id="locationName" aria-live="polite">
+                        Positano, Italy
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TOUR PACKAGES -->
+
+        <section class="packages container" id="packages">
+
+            <div class="section-header">
+
+                <h2 id="packageHeading">Signature Journeys</h2>
+
+                <button class="view-all" onclick="showAllTours()">
+                    View all journeys
+                </button>
+
+            </div>
+
+            <div class="filters" id="filters" hidden>
+
+                <button class="filter-btn active"
+                        onclick="filterTours('All', this)">
+                    All
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterTours('Europe', this)">
+                    Europe
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterTours('Asia', this)">
+                    Asia
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterTours('Africa', this)">
+                    Africa
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterTours('North America', this)">
+                    North America
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterTours('South America', this)">
+                    South America
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterTours('Oceania', this)">
+                    Oceania
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterTours('Saved', this)">
+                    ♡ Saved Trips
+                </button>
+
+            </div>
+
+            <div class="tour-grid" id="tourGrid"></div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about" id="about">
+
+            <div class="container about-grid">
+
+                <img
+                    src="https://images.unsplash.com/photo-1717187505867-4edc10a96cd4?auto=format&fit=crop&w=1200&q=85"
+                    alt="Private boat on Lake Como, Italy"
+                    loading="lazy"
+                >
+
+                <div>
+
+                    <p class="eyebrow">Our Story</p>
+
+                    <h2>
+                        A travel studio<br>
+                        <em>rooted in Boston.</em>
+                    </h2>
+
+                    <p>
+                        Based in Boston, Massachusetts, Velora Travel
+                        creates exceptional private journeys for travelers
+                        who appreciate beautiful places, thoughtful service
+                        and authentic experiences.
+                    </p>
+
+                    <p>
+                        From the coast of Italy to the ancient temples of
+                        Japan, our itineraries combine handpicked hotels,
+                        private transportation, local guides and time to
+                        explore at your own pace.
+                    </p>
+
+                    <button class="btn btn-dark" onclick="openPlanner()">
+                        Plan Your Journey
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRAVEL JOURNAL -->
+
+        <section class="journal container" id="journal">
+
+            <div class="section-header">
+                <h2>The Velora Journal</h2>
+            </div>
+
+            <div class="journal-grid">
+
+                <button class="journal-card" onclick="openTour(0)">
+
+                    <div class="journal-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1752898514963-e36929a03859?auto=format&fit=crop&w=900&q=85"
+                            alt="Traditional street in Kyoto"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <small>Kyoto, Japan</small>
+
+                    <h3>A slow morning in Higashiyama</h3>
+
+                </button>
+
+                <button class="journal-card" onclick="openTour(3)">
+
+                    <div class="journal-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1612554376099-fe4c6c74c3de?auto=format&fit=crop&w=1000&q=85"
+                            alt="Sunset over Positano"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <small>Positano, Italy</small>
+
+                    <h3>The Amalfi Coast after five</h3>
+
+                </button>
+
+                <button class="journal-card" onclick="openTour(1)">
+
+                    <div class="journal-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1637576308588-6647bf80944d?auto=format&fit=crop&w=1000&q=85"
+                            alt="Luxury Maldives resort at sunset"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <small>The Maldives</small>
+
+                    <h3>Discover your private island escape</h3>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-top">
+
+                <h2>Where to <em>next?</em></h2>
+
+                <button class="btn btn-light" onclick="openPlanner()">
+                    Start Planning
+                </button>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="year"></span> Velora Travel
+                    | Boston, Massachusetts, USA
+                </p>
+
+                <p>
+                    Sample packages. Prices in USD per person.
+                </p>
+
+                <a href="#home">Back to Top</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- TOUR DETAILS POPUP -->
+
+    <dialog id="tourModal">
+
+        <button class="close-btn"
+                aria-label="Close tour details"
+                onclick="document.getElementById('tourModal').close()">
+            ×
+        </button>
+
+        <div id="tourModalContent"></div>
+
+    </dialog>
+
+    <!-- TRAVEL INQUIRY FORM -->
+
+    <dialog id="plannerModal">
+
+        <button class="close-btn"
+                aria-label="Close form"
+                onclick="document.getElementById('plannerModal').close()">
+            ×
+        </button>
+
+        <div class="modal-content">
+
+            <h2>Plan your trip</h2>
+
+            <p>
+                Tell us about your dream vacation and create
+                a personalized travel inquiry.
+            </p>
+
+            <form id="inquiryForm">
+
+                <label>
+                    Full Name
+
+                    <input type="text"
+                           id="fullName"
+                           placeholder="Enter your name"
+                           required>
+                </label>
+
+                <label>
+                    Email Address
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           required>
+                </label>
+
+                <label>
+                    Preferred Destination
+
+                    <select id="destination" required>
+                        <option value="">Select destination</option>
+                    </select>
+                </label>
+
+                <label>
+                    Travel Date
+
+                    <input type="date"
+                           id="travelDate"
+                           required>
+                </label>
+
+                <label>
+                    Number of Travelers
+
+                    <input type="number"
+                           id="travelers"
+                           min="1"
+                           value="2"
+                           required>
+                </label>
+
+                <label>
+                    Special Requirements
+
+                    <textarea id="message"
+                              rows="4"
+                              placeholder="Tell us about your preferences"></textarea>
+                </label>
+
+                <button type="submit" class="btn btn-dark">
+                    Create Inquiry
+                </button>
+
+            </form>
+
+            <div id="inquiryResult" hidden>
+
+                <h3>Your inquiry is ready</h3>
+
+                <p>
+                    Copy the message below into your email application.
+                    No booking or payment has been made.
+                </p>
+
+                <textarea id="inquiryText"
+                          rows="12"
+                          readonly></textarea>
+
+                <br>
+
+                <button class="btn btn-dark" onclick="copyInquiry()">
+                    Copy Inquiry
+                </button>
+
+                <p id="copyStatus" role="status"></p>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // =============================
+        // DESTINATION IMAGE SLIDER
+        // =============================
+
+        const slides = [
+            {
+                location: "Positano, Italy",
+                image: "1660587624398-aa9ce06fd3f6"
+            },
+            {
+                location: "Mount Fuji, Japan",
+                image: "1681317474435-91e0f5065abf"
+            },
+            {
+                location: "Moraine Lake, Canada",
+                image: "1582778959124-88d5fd4fafa9"
+            },
+            {
+                location: "Cappadocia, Türkiye",
+                image: "1591448764624-d7973a442bff"
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function imageURL(id, width = 1200) {
+            return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=85`;
+        }
+
+        function changeSlide(direction) {
+
+            currentSlide =
+                (currentSlide + direction + slides.length)
+                % slides.length;
+
+            const slide = slides[currentSlide];
+
+            const heroImage = document.getElementById("heroImage");
+
+            heroImage.src = imageURL(slide.image, 2200);
+
+            heroImage.alt = slide.location;
+
+            document.getElementById("locationName").textContent =
+                slide.location;
+
+            document.getElementById("slideNumber").textContent =
+                String(currentSlide + 1).padStart(2, "0");
+
+            document.getElementById("progressBar").style.width =
+                ((currentSlide + 1) / slides.length * 100) + "%";
+        }
+
+        // =============================
+        // INTERNATIONAL TOUR PACKAGES
+        // =============================
+
+        const tours = [
+
+            {
+                id: 0,
+                name: "Kyoto & Mount Fuji",
+                country: "Japan",
+                region: "Asia",
+                days: 9,
+                price: 6850,
+                image: "1752898514963-e36929a03859",
+                description:
+                    "Experience traditional Japan, ancient temples, beautiful gardens and unforgettable mountain scenery.",
+                itinerary: [
+                    "Days 1–3 — Kyoto and Higashiyama",
+                    "Day 4 — Traditional tea experience in Uji",
+                    "Days 5–6 — Lake Kawaguchi and Mount Fuji",
+                    "Days 7–9 — Tokyo and private city tours"
+                ]
+            },
+
+            {
+                id: 1,
+                name: "An Island Hideaway",
+                country: "Maldives",
+                region: "Asia",
+                days: 7,
+                price: 5400,
+                image: "1570981895699-790aeb2e6a0c",
+                description:
+                    "Relax in an overwater villa surrounded by turquoise lagoons and beautiful coral reefs.",
+                itinerary: [
+                    "Day 1 — Airport transfer and resort arrival",
+                    "Days 2–3 — Snorkeling and marine experiences",
+                    "Days 4–5 — Sunset cruise and private dining",
+                    "Days 6–7 — Spa, leisure and departure"
+                ]
+            },
+
+            {
+                id: 2,
+                name: "On Safari in Kenya",
+                country: "Kenya",
+                region: "Africa",
+                days: 8,
+                price: 7950,
+                image: "1759483412972-dcfcadf6ccec",
+                description:
+                    "Discover African wildlife with private safari guides and luxury tented accommodations.",
+                itinerary: [
+                    "Day 1 — Nairobi arrival",
+                    "Days 2–4 — Amboseli National Park",
+                    "Days 5–7 — Maasai Mara safari",
+                    "Day 8 — Return to Nairobi"
+                ]
+            },
+
+            {
+                id: 3,
+                name: "The Amalfi Coast",
+                country: "Italy",
+                region: "Europe",
+                days: 8,
+                price: 6250,
+                image: "1660587624398-aa9ce06fd3f6",
+                description:
+                    "Explore colorful coastal villages, beautiful Mediterranean beaches and authentic Italian cuisine.",
+                itinerary: [
+                    "Days 1–2 — Naples and local food tour",
+                    "Days 3–4 — Pompeii and Positano",
+                    "Day 5 — Private boat excursion to Capri",
+                    "Days 6–8 — Ravello and coastal gardens"
+                ]
+            },
+
+            {
+                id: 4,
+                name: "Paris & Champagne",
+                country: "France",
+                region: "Europe",
+                days: 6,
+                price: 4950,
+                image: "1651515911979-f196ac9ebe6c",
+                description:
+                    "Discover the romance of Paris, fine dining, beautiful architecture and the Champagne countryside.",
+                itinerary: [
+                    "Days 1–2 — Paris landmarks and museums",
+                    "Day 3 — Private Seine River cruise",
+                    "Days 4–5 — Reims and vineyard experiences",
+                    "Day 6 — Return to Paris"
+                ]
+            },
+
+            {
+                id: 5,
+                name: "The Sacred Valley",
+                country: "Peru",
+                region: "South America",
+                days: 9,
+                price: 5650,
+                image: "1580619305218-8423a7ef79b4",
+                description:
+                    "Explore ancient Incan history and breathtaking landscapes in the Peruvian Andes.",
+                itinerary: [
+                    "Days 1–2 — Lima and culinary tour",
+                    "Days 3–5 — Sacred Valley",
+                    "Days 6–7 — Machu Picchu",
+                    "Days 8–9 — Cusco and departure"
+                ]
+            },
+
+            {
+                id: 6,
+                name: "Canadian Rockies",
+                country: "Canada",
+                region: "North America",
+                days: 7,
+                price: 4850,
+                image: "1582778959124-88d5fd4fafa9",
+                description:
+                    "Enjoy magnificent mountain scenery, turquoise lakes and luxurious wilderness lodges.",
+                itinerary: [
+                    "Days 1–2 — Calgary and Banff",
+                    "Days 3–4 — Lake Louise",
+                    "Days 5–6 — Moraine Lake and Icefields Parkway",
+                    "Day 7 — Return to Calgary"
+                ]
+            },
+
+            {
+                id: 7,
+                name: "South Island Escape",
+                country: "New Zealand",
+                region: "Oceania",
+                days: 10,
+                price: 8250,
+                image: "1567526290505-3c71cc8cc0e4",
+                description:
+                    "Travel through dramatic mountains, beautiful lakes and the spectacular Milford Sound.",
+                itinerary: [
+                    "Days 1–3 — Christchurch and Mackenzie Basin",
+                    "Days 4–5 — Mount Cook and Wānaka",
+                    "Days 6–8 — Milford Sound",
+                    "Days 9–10 — Queenstown"
+                ]
+            },
+
+            {
+                id: 8,
+                name: "Istanbul & Cappadocia",
+                country: "Türkiye",
+                region: "Asia",
+                days: 8,
+                price: 5150,
+                image: "1591448764624-d7973a442bff",
+                description:
+                    "Discover historical Istanbul, extraordinary rock formations and beautiful sunrise balloon experiences.",
+                itinerary: [
+                    "Days 1–3 — Istanbul and Bosphorus",
+                    "Day 4 — Flight to Cappadocia",
+                    "Days 5–7 — Valley tours and optional balloon flight",
+                    "Day 8 — Return to Istanbul"
+                ]
+            }
+
+        ];
+
+        // =============================
+        // SAVED TRIPS
+        // =============================
+
+        let favorites = new Set();
+
+        let activeFilter = "All";
+
+        try {
+            favorites = new Set(
+                JSON.parse(localStorage.getItem("veloraFavorites") || "[]")
+            );
+        } catch (error) {
+            favorites = new Set();
+        }
+
+        function toggleFavorite(id, button) {
+
+            if (favorites.has(id)) {
+                favorites.delete(id);
+            } else {
+                favorites.add(id);
+            }
+
+            try {
+                localStorage.setItem(
+                    "veloraFavorites",
+                    JSON.stringify([...favorites])
+                );
+            } catch (error) {
+                // Favorites remain available in this session.
+            }
+
+            const selected = favorites.has(id);
+
+            button.textContent = selected ? "♥" : "♡";
+
+            button.classList.toggle("selected", selected);
+
+            button.setAttribute("aria-pressed", selected);
+
+            if (activeFilter === "Saved") {
+                renderTours(tours.filter(t => favorites.has(t.id)));
+            }
+        }
+
+        // =============================
+        // DISPLAY TOUR CARDS
+        // =============================
+
+        function renderTours(tourList) {
+
+            const grid = document.getElementById("tourGrid");
+
+            if (tourList.length === 0) {
+                grid.innerHTML =
+                    "<p>No saved journeys yet. Select the heart on a tour to save it.</p>";
+                return;
+            }
+
+            grid.innerHTML = tourList.map(tour => `
+
+                <article class="tour-card">
+
+                    <img
+                        src="${imageURL(tour.image)}"
+                        alt="${tour.name}"
+                        loading="lazy"
+                    >
+
+                    <button class="tour-details"
+                            onclick="openTour(${tour.id})">
+
+                        <span class="tour-country">
+                            ${tour.country}
+                        </span>
+
+                        <span class="tour-name">
+                            ${tour.name}
+                        </span>
+
+                        <span class="tour-price">
+                            ${tour.days} Days
+                            &nbsp; • &nbsp;
+                            From $${tour.price.toLocaleString("en-US")}
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="favorite ${favorites.has(tour.id) ? "selected" : ""}"
+                        aria-label="Save ${tour.name}"
+                        aria-pressed="${favorites.has(tour.id)}"
+                        onclick="toggleFavorite(${tour.id}, this)">
+
+                        ${favorites.has(tour.id) ? "♥" : "♡"}
+
+                    </button>
+
+                </article>
+
+            `).join("");
+        }
+
+        function showAllTours() {
+
+            document.getElementById("filters").hidden = false;
+
+            document.getElementById("packageHeading").textContent =
+                "All Journeys";
+
+            filterTours("All", document.querySelector(".filter-btn"));
+        }
+
+        function filterTours(region, button) {
+
+            activeFilter = region;
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            if (region === "All") {
+
+                renderTours(tours);
+
+            } else if (region === "Saved") {
+
+                renderTours(
+                    tours.filter(tour => favorites.has(tour.id))
+                );
+
+            } else {
+
+                renderTours(
+                    tours.filter(tour => tour.region === region)
+                );
+            }
+        }
+
+        // =============================
+        // TOUR DETAILS POPUP
+        // =============================
+
+        function openTour(id) {
+
+            const tour = tours.find(item => item.id === id);
+
+            const modal = document.getElementById("tourModal");
+
+            document.getElementById("tourModalContent").innerHTML = `
+
+                <img
+                    class="modal-image"
+                    src="${imageURL(tour.image)}"
+                    alt="${tour.name}"
+                >
+
+                <div class="modal-content">
+
+                    <p class="eyebrow">${tour.country}</p>
+
+                    <h2>${tour.name}</h2>
+
+                    <p>
+                        <strong>
+                            ${tour.days} Days
+                            • From $${tour.price.toLocaleString("en-US")}
+                            per person
+                        </strong>
+                    </p>
+
+                    <p>${tour.description}</p>
+
+                    <h3 style="font-size:30px;margin-bottom:15px">
+                        Your Itinerary
+                    </h3>
+
+                    <ul>
+                        ${tour.itinerary.map(day =>
+                            `<li>${day}</li>`
+                        ).join("")}
+                    </ul>
+
+                    <p style="font-size:14px">
+                        Sample package pricing includes accommodation,
+                        breakfast, local transfers and guided tours.
+                        International flights and optional activities
+                        are excluded.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="openPlanner(${tour.id})">
+                        Plan This Trip
+                    </button>
+
+                </div>
+            `;
+
+            modal.showModal();
+
+            modal.scrollTop = 0;
+        }
+
+        // =============================
+        // TRAVEL INQUIRY
+        // =============================
+
+        const destinationSelect =
+            document.getElementById("destination");
+
+        tours.forEach(tour => {
+
+            const option = document.createElement("option");
+
+            option.value = tour.id;
+
+            option.textContent = tour.name + " — " + tour.country;
+
+            destinationSelect.appendChild(option);
+        });
+
+        function openPlanner(id = null) {
+
+            document.getElementById("tourModal").close();
+
+            document.getElementById("inquiryForm").hidden = false;
+
+            document.getElementById("inquiryResult").hidden = true;
+
+            document.getElementById("copyStatus").textContent = "";
+
+            destinationSelect.value = id === null ? "" : String(id);
+
+            document.getElementById("plannerModal").showModal();
+
+            document.getElementById("plannerModal").scrollTop = 0;
+        }
+
+        document.getElementById("inquiryForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("fullName").value;
+
+                const email =
+                    document.getElementById("email").value;
+
+                const destination =
+                    destinationSelect.selectedOptions[0].textContent;
+
+                const date =
+                    document.getElementById("travelDate").value;
+
+                const travelers =
+                    document.getElementById("travelers").value;
+
+                const message =
+                    document.getElementById("message").value;
+
+                const inquiry = `Hello Velora Travel,
+
+I would like to inquire about a private international tour.
+
+Name: ${name}
+Email: ${email}
+Destination: ${destination}
+Travel Date: ${date}
+Number of Travelers: ${travelers}
+
+Special Requirements:
+${message || "None"}
+
+Please share the available packages and pricing.
+
+Thank you,
+${name}`;
+
+                document.getElementById("inquiryText").value =
+                    inquiry;
+
+                this.hidden = true;
+
+                document.getElementById("inquiryResult").hidden =
+                    false;
+
+                document.getElementById("plannerModal").scrollTop = 0;
+            });
+
+        async function copyInquiry() {
+
+            const text = document.getElementById("inquiryText");
+
+            const status = document.getElementById("copyStatus");
+
+            try {
+
+                await navigator.clipboard.writeText(text.value);
+
+                status.textContent = "Inquiry copied successfully.";
+
+            } catch (error) {
+
+                text.select();
+
+                status.textContent =
+                    "Press Ctrl+C or use your device's Copy option.";
+            }
+        }
+
+        // =============================
+        // MOBILE NAVIGATION
+        // =============================
+
+        function toggleMenu(button) {
+
+            const nav = document.getElementById("navigation");
+
+            nav.classList.toggle("open");
+
+            const open = nav.classList.contains("open");
+
+            button.setAttribute("aria-expanded", open);
+
+            button.textContent = open ? "×" : "☰";
+        }
+
+        document.querySelectorAll("nav a, nav button")
+            .forEach(item => {
+
+                item.addEventListener("click", () => {
+
+                    document.getElementById("navigation")
+                        .classList.remove("open");
+
+                    const menuButton =
+                        document.querySelector(".menu-toggle");
+
+                    menuButton.setAttribute("aria-expanded", "false");
+
+                    menuButton.textContent = "☰";
+                });
+            });
+
+        // =============================
+        // INITIAL PAGE LOAD
+        // =============================
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        const today = new Date();
+
+        document.getElementById("travelDate").min =
+            today.getFullYear() + "-" +
+            String(today.getMonth() + 1).padStart(2, "0") + "-" +
+            String(today.getDate()).padStart(2, "0");
+
+        renderTours(tours.slice(0, 3));
+
+    </script>
+
+</body>
+</html>

@@ -80,7 +80,50 @@ S3 – Simple Storage Service:- is a highly scalable object storage service used
  logs and static content as objects inside buckets.
  ex - Google Drive or TeraBox-style online storage.
  
- ## Practical - create a aws instance and connce it via cmd and mobaxterm
+ ## Practical - create a aws instance and connect it via cmd and mobaxterm
+ 
+ create a instance - select os aws linux - select instance type- create key - RSA - .PPK (.ppk is linux ssh specific)-
+ - check username of the instance - create instance - go to mobaxterm - ssh session - enter host name as ipv4 public ip of
+ the instance - go to the advance ssh setting - check user private key - upload created .ppk file - ok - enter username. and 
+ thats sit.
+ 
+ ## encountert network timeout error
+ soln - here ssh network connection was not allowed because it was not added to the security inbound rule
+ select instance - security - select security group - edit inbout rules - add new rule -
+ type ssh - protocol tcp - port 22 - source your ip - save rule and try reconnecting vi mobxterm.
+ 
+note:- while creating instance if you allow ssh traffic - anywhere  you do not need to add new rule for ssh connection 
+explicitly it will allow ssh connection by default.
+
+
+Practicle - connect aws instace via windows using ssh connection 
+
+creat instance - select instance - create .pem key (windows specific) - connect - In SSH client - find .pem key location 
+- check keys access permissions run icacls "key.pem" - if read permission is not there then give permission 
+- run icacls "key.pem" /grant:r "%USERNAME:R%" - it will give read permission to the current window user - 
+remove inherted permissins for the file might taken from the parent folder location run icacls "key.pem" /inheritance:r
+and once again confirm the permission for the key and connect to the instance run command
+ ssh -i "ikey2.pem" ec2-user@ec2-15-252-238-196.ap-south-1.compute.amazonaws.com   - you will get this command under In ssh
+ client.
+ 
+ note:- if you have generate the .ppk key you have to convert it to .pem key using "putty key generater" 
+ load key - conversion - export openssh key - save as .pem - and connect again with right permissions. 
+ 
+ 
+ 
+## What is ELB Elastic Load Balancer in aws?
+AWS Elastic Load Balancing is a fully managed service that automatically distributes 
+incoming application or network traffic across multiple healthy targets in one or more
+Availability Zones. It helps achieve high availability, scalability, improved performance and fault tolerance.
+
+load balancer practicle 
+
+create two or more instance 
+
+laod balancing - Load balancer - create load balancer - select load balancer i.e. classic load balancer
+- 
+ 
+ 
  
  
  
