@@ -84,7 +84,8 @@ S3 – Simple Storage Service:- is a highly scalable object storage service used
  
  create a instance - select os aws linux - select instance type- create key - RSA - .PPK (.ppk is linux ssh specific)-
  - check username of the instance - create instance - go to mobaxterm - ssh session - enter host name as ipv4 public ip of
- the instance - go to the advance ssh setting - check user private key - upload created .ppk file - ok - enter username. and 
+ the instance - go to the advance ssh setting - check user private key - upload created .ppk file - ok - enter username. 
+ and 
  thats sit.
  
  ## encountert network timeout error
