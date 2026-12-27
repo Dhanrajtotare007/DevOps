@@ -19,3 +19,17 @@ create instance , install whatever software or dependencies you need.
  
  ## Savings Plans: An AWS pricing model that offers discounted rates in exchange
  for committing to a fixed hourly spend for 1 or 3 years, regardless of actual usage
+ 
+ ## Reserved Instances (RI): An AWS pricing model that provides discounted rates on matching 
+ EC2 instance configurations in exchange for a 1-year or 3-year commitment.
+ 
+ ## diffn - Savings Plans provide discounts based on committed hourly spending,
+ whereas Reserved Instances provide discounts based on committed instance configurations
+ 
+ ## Dedicated Host: A physical AWS server exclusively dedicated to your use, 
+ allowing you to run multiple EC2 instances with greater control over hardware, instance placement, and software licensing.
+ 
+ ##
+ 
+ 
+ 
