@@ -17,4 +17,5 @@ create instance , install whatever software or dependencies you need.
 ##  Spot Requests: Requests to launch EC2 instances using spare AWS computing capacity at discounted prices,
  with the possibility of interruption when AWS needs the capacity back.
  
- 
+ ## Savings Plans: An AWS pricing model that offers discounted rates in exchange
+ for committing to a fixed hourly spend for 1 or 3 years, regardless of actual usage
