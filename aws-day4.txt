@@ -8,10 +8,13 @@ create instance , install whatever software or dependencies you need.
 
  now how to create image or ami from that ec2 i.e. vmx
  
- EC2 - instance - select  vmx - actions - images and templates - create image - provid image name
+##  EC2 - instance - select  vmx - actions - images and templates - create image - provid image name
  - you can modify instance storage type - create image.
  
- Launch Template: A reusable, version-controlled configuration that defines how an EC2 instance should be launched,
+##  Launch Template: A reusable, version-controlled configuration that defines how an EC2 instance should be launched,
  including its AMI, instance type, storage, security groups, and user data.
+ 
+##  Spot Requests: Requests to launch EC2 instances using spare AWS computing capacity at discounted prices,
+ with the possibility of interruption when AWS needs the capacity back.
  
  
