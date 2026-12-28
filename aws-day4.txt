@@ -28,14 +28,23 @@ create instance , install whatever software or dependencies you need.
  
  ## Dedicated Host: A physical AWS server exclusively dedicated to your use, 
  allowing you to run multiple EC2 instances with greater control over hardware, instance placement, and software licensing.
+ A bank requires dedicated physical infrastructure because of its internal compliance 
+ policies and software licensing requirements.It allocates a Dedicated Host and launches multiple EC2 instances on it.
+ 
  
  ## Capacity Reservation: An AWS EC2 feature that reserves compute capacity 
  for specific instance types in a particular Availability Zone, ensuring availability
  when needed. You are charged even if the reserved capacity remains unused.
+ ex- ecommerce company  reserves capacity for 50 m5.large EC2 instances in a particular Availability 
+ Zone to avoid insufficient capacity errors during scaling.
+ 
+ 
  
  
 ## An AWS EC2 feature that connects multiple high-performance EC2 instances through a high-speed, low-latency interconnect
  to function as a single powerful computing node for large-scale AI model training and inference.
+ 
+ 
  
  
  
