@@ -38,11 +38,26 @@ create instance , install whatever software or dependencies you need.
  ex- ecommerce company  reserves capacity for 50 m5.large EC2 instances in a particular Availability 
  Zone to avoid insufficient capacity errors during scaling.
  
- 
- 
- 
+  
 ## An AWS EC2 feature that connects multiple high-performance EC2 instances through a high-speed, low-latency interconnect
  to function as a single powerful computing node for large-scale AI model training and inference.
+ 
+ ## EC2 Capacity Manager: A centralized AWS dashboard that helps monitor, analyze, and optimize EC2 capacity usage across
+ On-Demand Instances, Spot Instances, and Capacity Reservations
+ 
+ #### Images
+ AMI -The AMIs section allows you to view and manage machine images, including your custom AMIs.
+ AMI Catalog – A library containing different operating systems and preconfigured installation images.
+ 
+ 
+ #### Elabstic block store
+ 1. Volumes: An EC2 console section used to create, view, attach, detach, 
+ modify and delete EBS storage volumes within a selected AWS Region.
+ 
+ 2.snapshot - An EBS snapshot is an incremental, point-in-time backup 
+ of an EBS volume used for data recovery, migration and disaster recovery.
+ 
+ 
  
  
  
