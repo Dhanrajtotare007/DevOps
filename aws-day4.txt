@@ -34,6 +34,10 @@ create instance , install whatever software or dependencies you need.
  when needed. You are charged even if the reserved capacity remains unused.
  
  
+## An AWS EC2 feature that connects multiple high-performance EC2 instances through a high-speed, low-latency interconnect
+ to function as a single powerful computing node for large-scale AI model training and inference.
+ 
+ 
  
  
  
