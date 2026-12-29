@@ -96,6 +96,23 @@ used to decrypt the Administrator password for Windows instances.
 A subnet is a logical subdivision of a VPC that defines a range of IP addresses within a single Availability
  Zone where AWS resources can be deployed. Subnets help organize network resources, manage routing, improve
  network segmentation and implement security controls.
+ 
+ Q. how to identify private ip addressess
+ 1. Private IP address ranges — Memorize these three
+Starting IP	Ending IP	CIDR	Total IP addresses
+10.0.0.0	10.255.255.255	/8	16,777,216
+172.16.0.0	172.31.255.255	/12	1,048,576
+192.168.0.0	192.168.255.255	/16	65,536
+These ranges are standardized globally and apply across AWS, Azure, GCP, corporate networks and home networks. 
+rfc-editor.org
+
+
+2. Easy trick to identify private IP addresses
+You only need to remember three rules.
+Rule	Classification
+Starts with 10.	Always private
+Starts with 172. and second octet is between 16–31	Private
+Starts with 192.168.	Always private
 
 
 
