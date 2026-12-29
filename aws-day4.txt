@@ -92,6 +92,11 @@ authenticate users when accessing EC2 instances. The public key is stored on the
 is securely maintained by the user. It enables passwordless SSH authentication for Linux instances and is 
 used to decrypt the Administrator password for Windows instances.
 
+## what is subnet 
+A subnet is a logical subdivision of a VPC that defines a range of IP addresses within a single Availability
+ Zone where AWS resources can be deployed. Subnets help organize network resources, manage routing, improve
+ network segmentation and implement security controls.
+
 
 
  
