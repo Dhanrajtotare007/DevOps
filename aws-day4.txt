@@ -122,6 +122,25 @@ Rule 1 — 10.X.X.X
 Rule 2 — 172.16.X.X to 172.31.X.X
 Rule 3 — 192.168.X.X
 
+3. Are all remaining IP addresses public?
+No. Some other IP ranges are reserved for special purposes.
+
+
+### Load balancer 
+
+
+
+
+| Layer    | Name       | Responsibility |                                               Examples |
+|---|---|---|---|
+| **L7** | Application  | Provides network services to applications                      | HTTP, HTTPS, DNS, SSH, FTP |
+| **L6** | Presentation | Encryption, decryption, compression and data formatting        | TLS, JPEG, UTF-8 |
+| **L5** | Session      | Establishes, manages and terminates communication sessions     | Session management, RPC concepts |
+| **L4** | Transport    | End-to-end data delivery, ports and reliability                | TCP, UDP |
+| **L3** | Network      | IP addressing and routing between networks                     | IPv4, IPv6, ICMP, Routers |
+| **L2** | Data Link    | Communication within a local network using frames              | MAC addresses, Ethernet, Switches |
+| **L1** | Physical     | Transmission of raw bits through physical media            | Cables, Fiber optics, Radio signals |
+
 
 
 
