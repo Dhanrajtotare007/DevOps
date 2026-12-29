@@ -57,6 +57,46 @@ create instance , install whatever software or dependencies you need.
  2.snapshot - An EBS snapshot is an incremental, point-in-time backup 
  of an EBS volume used for data recovery, migration and disaster recovery.
  
+ 3.Lifecycle Manager: An AWS service that automates the creation, 
+ retention and deletion of EBS snapshots and AMIs based on user-defined schedules and policies.
+ 
+ #### Network and Security
+ 1.Security Groups A Security Group is a stateful virtual firewall in AWS that controls inbound 
+ and outbound network traffic for resources such as EC2, RDS and load balancers. It supports only
+ allow rules based on protocols, ports, IP addresses and Security Group references.
+ Since it is stateful, response traffic for an allowed connection is automatically 
+ permitted without requiring additional rules.
+ 
+ 
+ 2. Elastic Ips
+ An Elastic IP is a static public IPv4 address allocated to an AWS account that can be associated
+ with an EC2 instance or an Elastic Network Interface. It persists across instance stop and start
+ cycles and can be remapped to another instance within the same Region. It is commonly used for 
+ static IP requirements, IP whitelisting and failure recovery. Elastic IPs are Region-specific and 
+ incur charges whether associated or idle.
+ 
+ 3. placement group
+ A Placement Group is an AWS EC2 feature that influences the physical placement of 
+ instances on underlying infrastructure to optimize network performance, fault tolerance and
+ time synchronization. AWS supports four placement strategies — Cluster, Spread, Partition and Precision Time.
+
+Easy trick to remember
+- Cluster → Keep instances close.
+- Spread → Keep individual instances apart.
+- Partition → Keep groups of instances apart.
+- Precision Time → Keep instance clocks synchronized accurately.
+
+4. key-pair
+A Key Pair in AWS is a set of security credentials consisting of a public key and a private key used to 
+authenticate users when accessing EC2 instances. The public key is stored on the instance, while the private key 
+is securely maintained by the user. It enables passwordless SSH authentication for Linux instances and is 
+used to decrypt the Administrator password for Windows instances.
+
+
+
+ 
+ 
+ 
  
  
  
