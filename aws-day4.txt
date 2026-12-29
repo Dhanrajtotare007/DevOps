@@ -110,9 +110,12 @@ rfc-editor.org
 2. Easy trick to identify private IP addresses
 You only need to remember three rules.
 Rule	Classification
-Starts with 10.	Always private
-Starts with 172. and second octet is between 16–31	Private
-Starts with 192.168.	Always private
+Starts with 10.	                                       Always private
+Starts with 172. and second octet is between 16–31	    Private
+Starts with 192.168.	                               Always private
+
+for ex. - 10.10.20.30- private , 11.0.0.1-public , 172.16.0.1-Private, 172.15.255.255-Public range
+172.10.0.1-Public range, 
 
 
 
