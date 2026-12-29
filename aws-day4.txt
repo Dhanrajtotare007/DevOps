@@ -128,9 +128,13 @@ No. Some other IP ranges are reserved for special purposes.
 
 ### Load balancer 
 
+1. What is the OSI Model?
+OSI stands for Open Systems Interconnection.
 
+The OSI model is a conceptual networking framework that divides communication between two systems into seven layers. 
+Each layer has a specific responsibility in transmitting and receiving data over a network.
 
-
+2. Seven layers of the OSI Model
 | Layer    | Name       | Responsibility |                                               Examples |
 |---|---|---|---|
 | **L7** | Application  | Provides network services to applications                      | HTTP, HTTPS, DNS, SSH, FTP |
@@ -143,7 +147,88 @@ No. Some other IP ranges are reserved for special purposes.
 
 
 
+Easy trick to remember
+From Layer 7 to Layer 1.
 
+All People Seem To Need Data Processing
+- A – Application
+- P – Presentation
+- S – Session
+- T – Transport
+- N – Network
+- D – Data Link
+- P – Physical
+
+
+3. How do OSI layers work in real time?
+## How do OSI layers work in real time?
+Suppose a user enters https://www.amazon.com in a web browser. The browser first resolves the domain name
+ into an IP address using DNS, if needed.
+
+Assuming HTTPS over TCP, the following operations take place across the seven OSI layers.
+Layer	Name	What happens in real time
+L7	Application	The browser generates an HTTP request to access the Amazon homepage.
+L6	Presentation	TLS encrypts the data to ensure secure communication between the browser and server.
+L5	Session	Manages the communication session between the client and server.
+L4	Transport	TCP establishes a connection using a three-way handshake on destination port 443 and ensures 
+     reliable data delivery.
+L3	Network	Adds source and destination IP addresses and enables routers to forward packets toward the destination.
+L2	Data Link	Encapsulates packets into frames and uses MAC addresses for delivery across local network links.
+L1	Physical	Transmits data in the form of electrical, optical or radio signals through cables, optical fiber or Wi-Fi.
+When the request reaches the receiving system, the data moves upwards from Layer 1 to Layer 7. The server processes
+ the request and sends a response back to the browser, which displays the Amazon homepage.
+ 
+Data flow
+- Sender: Layer 7 → Layer 6 → Layer 5 → Layer 4 → Layer 3 → Layer 2 → Layer 1 (Encapsulation)
+- Receiver: Layer 1 → Layer 2 → Layer 3 → Layer 4 → Layer 5 → Layer 6 → Layer 7 (Decapsulation)
+
+This process of wrapping data with networking information is called Encapsulation, 
+and removing that information is called Decapsulation.
+
+Data units at each layer (PDU)
+PDU stands for Protocol Data Unit.
+Layer	Data unit
+L7 – Application	Data
+L6 – Presentation	Data
+L5 – Session	    Data
+L4 – Transport	    Segment (TCP) / Datagram (UDP)
+L3 – Network	    Packet
+L2 – Data Link	    Frame
+L1 – Physical	    Bits
+
+Important interview point: The OSI model is a conceptual framework. The table explains each layer's responsibility, 
+while the actual chronological sequence for a new HTTPS connection over TCP is 
+DNS resolution → TCP handshake → TLS handshake → HTTP request → HTTP response.
+
+## . What is a Load Balancer?
+A load balancer is a networking component that distributes incoming traffic across multiple backend 
+servers or resources to improve application availability, performance, scalability and fault tolerance.
+
+
+## | Load Balancer                    | OSI Layer |         Protocols / Traffic    | Use case |
+|---|---|---|---|
+| **Application Load Balancer (ALB)** | Layer 7 |           HTTP, HTTPS            | Websites, APIs, microservices |
+| **Network Load Balancer (NLB)**     | Layer 4 |          TCP, UDP, TLS, QUIC     | High-performance network applications |
+| **Gateway Load Balancer (GWLB)**    | Layer 3 |          IP packets              | Firewalls, security appliances |
+| **Classic Load Balancer (CLB)**     | Layer 4 and 7|     TCP, SSL, HTTP, HTTPS   | Legacy applications | ([Elastic Load Balancing][1])
+
+
+##Q. Why do we call ALB a Layer 7 and NLB a Layer 4 load balancer?
+Application Load Balancer — Layer 7
+An ALB understands HTTP requests and can make routing decisions based on information 
+such as the hostname, URL path, HTTP headers, request method and query parameters.
+All three requests can arrive on the same port, 443.
+
+The ALB reads the HTTP request and decides where to forward it.
+
+This is called Path-based routing.
+
+
+
+
+
+ 
+ 
  
  
  
