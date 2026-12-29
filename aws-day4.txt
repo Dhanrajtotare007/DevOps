@@ -115,7 +115,13 @@ Starts with 172. and second octet is between 16–31	    Private
 Starts with 192.168.	                               Always private
 
 for ex. - 10.10.20.30- private , 11.0.0.1-public , 172.16.0.1-Private, 172.15.255.255-Public range
-172.10.0.1-Public range, 
+172.10.0.1-Public range, 172.31.45.67-Private, 172.32.0.1-Public range, 192.168.100.50-Private, 
+192.167.1.1-Public range 
+
+Rule 1 — 10.X.X.X
+Rule 2 — 172.16.X.X to 172.31.X.X
+Rule 3 — 192.168.X.X
+
 
 
 
