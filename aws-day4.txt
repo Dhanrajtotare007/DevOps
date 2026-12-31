@@ -299,6 +299,12 @@ Normally, the ALB forwards requests to healthy targets. However, if all register
 the ALB can enter fail-open mode and route traffic to all registered targets regardless of their health.
 
 
+What is Fail-Open Mode in AWS ALB?
+
+Fail-Open Mode is a behavior of AWS Application Load Balancer in which it continues forwarding incoming 
+requests to registered targets, including unhealthy targets, when the healthy target count falls below the 
+configured routing threshold. By default, this occurs when all registered targets become unhealthy. 
+This mechanism improves the chances of serving requests during temporary or incorrect health check failures.
 
 
 
