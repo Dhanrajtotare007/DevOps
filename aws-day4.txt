@@ -271,6 +271,37 @@ No. EC2 instances are registered directly with a Classic Load Balancer. ALB, NLB
 
 
 
+## What is a Health Check in a Target Group?
+A Health Check is a mechanism used by a load balancer to periodically verify whether registered targets are healthy 
+and capable of serving requests.
+Example health check configuration
+Parameter	                Example value	                             Purpose
+Protocol	                   HTTP	                                     Protocol used for health checks
+Path	                     /health	                                Application health endpoint
+Port	                      Traffic port	                              Same port used for application traffic
+Interval	                 30 seconds	                                 Frequency of health checks
+Timeout  	                   5 seconds	                               Maximum waiting time for a response
+Healthythreshold	           5	                                      Consecutive successes required for recovery
+Unhealthy threshold	            2	                                        Consecutive failures required to mark a target unhealthy
+Success code	               200	                                       Expected HTTP response code
+
+
+Target        health status
+Status	       Meaning
+Initial	     Registration or initial health checks are in progress.
+Healthy  	  Target is ready to receive traffic.
+Unhealthy   	Target has failed health checks.
+Draining	 Target is being deregistered while existing requests are allowed to complete.
+Unused	     Target is currently unavailable for routing or isn't in use.
+Unavailable  	Health status is unavailable.
+
+Normally, the ALB forwards requests to healthy targets. However, if all registered targets become unhealthy, 
+the ALB can enter fail-open mode and route traffic to all registered targets regardless of their health.
+
+
+
+
+
 
 
 
