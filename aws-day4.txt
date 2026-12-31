@@ -187,14 +187,14 @@ and removing that information is called Decapsulation.
 
 Data units at each layer (PDU)
 PDU stands for Protocol Data Unit.
-Layer	Data unit
-L7 – Application	Data
-L6 – Presentation	Data
-L5 – Session	    Data
-L4 – Transport	    Segment (TCP) / Datagram (UDP)
-L3 – Network	    Packet
-L2 – Data Link	    Frame
-L1 – Physical	    Bits
+Layer	Data unit                                              Courier analogy
+L7 – Application	Data                                   The message written inside the parcel
+L6 – Presentation	Data                                   Translating and securely packing the message
+L5 – Session	    Data 	                               Managing the ongoing communication between sender and receiver
+L4 – Transport	    Segment (TCP) / Datagram (UDP)         Identifying the department and ensuring delivery
+L3 – Network	    Packet                                 Identifying the destination building's address
+L2 – Data Link	    Frame                                  Delivering between consecutive local distribution points
+L1 – Physical	    Bits                                   Roads, trucks and transportation infrastructure
 
 Important interview point: The OSI model is a conceptual framework. The table explains each layer's responsibility, 
 while the actual chronological sequence for a new HTTPS connection over TCP is 
@@ -213,7 +213,25 @@ servers or resources to improve application availability, performance, scalabili
 | **Classic Load Balancer (CLB)**     | Layer 4 and 7|     TCP, SSL, HTTP, HTTPS   | Legacy applications | ([Elastic Load Balancing][1])
 
 
-##Q. Why do we call ALB a Layer 7 and NLB a Layer 4 load balancer?
+| ELB Type                            | OSI Layer             | Traffic / Protocol                        | When to Use                                                                          | Why Use It?                                                                                          | Real-World Use Case |
+|---|---|---|---|---|---|
+| **Application Load Balancer (ALB)** | Layer 7 – Application | HTTP, HTTPS                               | Web applications, REST APIs, microservices, Kubernetes Ingress                       | Supports path-based, host-based, HTTP header-based, query string-based and HTTP method-based routing. | E-commerce application where `/products` routes to Product Service, `/orders` to Order Service and `/payments` to Payment Service. |
+| **Network Load Balancer (NLB)** | Layer 4 – Transport       | TCP, UDP, TLS, QUIC, TCP_UDP, TCP_QUIC    | High-performance, low-latency applications, gaming servers and TCP/UDP-based services | Handles large volumes of network traffic with very low latency, supports static IP addresses per Availability Zone and preserves client IP addresses in supported configurations. | Banking applications using custom TCP connections, multiplayer gaming servers and real-time communication services. |
+| **Gateway Load Balancer (GWLB)** | Layer 3 – Network        | IP traffic, GENEVE (UDP 6081) toward appliances | Network security, traffic inspection and third-party virtual security appliances | Enables deployment, scaling and management of virtual network appliances while distributing traffic across them. | Routing VPC traffic through firewalls, IDS/IPS and Deep Packet Inspection (DPI) appliances. |
+| **Classic Load Balancer (CLB)** | Layer 4 & Layer 7 – Transport & Application | TCP, SSL, HTTP, HTTPS  | Existing legacy applications and older AWS architectures                                   | Provides basic connection-level and request-level load balancing across EC2 instances. | Legacy applications running on EC2 instances that were deployed before ALB and NLB became available. |
+
+
+main purpose
+- ALB → Application-based routing
+- NLB → High-performance network traffic
+- GWLB → Network security and traffic inspection
+- CLB → Legacy applications
+
+
+
+
+
+##IQ. Why do we call ALB a Layer 7 and NLB a Layer 4 load balancer?
 Application Load Balancer — Layer 7
 An ALB understands HTTP requests and can make routing decisions based on information 
 such as the hostname, URL path, HTTP headers, request method and query parameters.
@@ -222,6 +240,38 @@ All three requests can arrive on the same port, 443.
 The ALB reads the HTTP request and decides where to forward it.
 
 This is called Path-based routing.
+
+## Network Load Balancer — Layer 4
+An NLB distributes network connections or flows using transport and network 
+information such as IP addresses, ports and protocols.
+An NLB cannot make HTTP routing decisions based on /products, /orders or /payments.
+It can carry HTTP and HTTPS traffic, but it does not interpret HTTP paths for routing.
+
+
+### Target Group 
+A Target Group is a logical collection of backend resources registered with AWS Elastic Load Balancing 
+to receive incoming traffic. It defines the target type, routing protocol, port and health check configuration. 
+It enables load balancers to distribute traffic across healthy targets and integrates with Auto Scaling Groups 
+for automatic registration and deregistration of EC2 instances.
+
+
+Q. Does a Classic Load Balancer use Target Groups?
+
+No. EC2 instances are registered directly with a Classic Load Balancer. ALB, NLB and GWLB use Target Groups.
+
+ Types of Targets in AWS
+| Target Type                  | Description                                                                                         | Supported Load Balancer |
+|---|---|---|
+| **Instances**                | Registers EC2 instances using instance IDs.                                                         | ALB, NLB, GWLB |
+| **IP addresses**             | Registers resources using IP addresses, such as Kubernetes pods, ECS tasks and on-premises servers. | ALB, NLB, GWLB |
+| **Lambda function**          | Registers a serverless Lambda function to process requests.                                         | ALB |
+| **Application Load Balancer** | Registers an ALB as a target behind an NLB.                                                        | NLB |
+
+
+
+
+
+
 
 
 
