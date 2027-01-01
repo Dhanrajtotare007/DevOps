@@ -1,3 +1,5 @@
+aws-day04
+
 EC2
 Dashboard
 - Global View → What resources do I have and where? across globe
@@ -172,9 +174,10 @@ L6	Presentation	TLS encrypts the data to ensure secure communication between the
 L5	Session	Manages the communication session between the client and server.
 L4	Transport	TCP establishes a connection using a three-way handshake on destination port 443 and ensures 
      reliable data delivery.
-L3	Network	Adds source and destination IP addresses and enables routers to forward packets toward the destination.
+L3	Network	   Adds source and destination IP addresses and enables routers to forward packets toward the destination.
 L2	Data Link	Encapsulates packets into frames and uses MAC addresses for delivery across local network links.
 L1	Physical	Transmits data in the form of electrical, optical or radio signals through cables, optical fiber or Wi-Fi.
+
 When the request reaches the receiving system, the data moves upwards from Layer 1 to Layer 7. The server processes
  the request and sends a response back to the browser, which displays the Amazon homepage.
  
@@ -247,6 +250,68 @@ information such as IP addresses, ports and protocols.
 An NLB cannot make HTTP routing decisions based on /products, /orders or /payments.
 It can carry HTTP and HTTPS traffic, but it does not interpret HTTP paths for routing.
 
+AWS Application Load Balancer (ALB) Health Checks
+ ALB health checks are configurable at the Target Group level.
+
+An ALB health check is a mechanism through which the Application Load Balancer periodically sends HTTP or HTTPS 
+requests to registered targets to determine whether they are healthy and capable of serving application traffic.
+
+A. Health Check Interval
+How frequently the ALB sends health check requests to each target.
+
+If configured to 30 seconds, it performs checks approximately every 30 seconds.
+B. Health Check Timeout
+The maximum time the ALB waits for a health check response.
+
+If configured to 5 seconds and the application takes 8 seconds to respond, that health check fails.
+C. Unhealthy Threshold
+The number of consecutive failed health checks required to mark a healthy target as unhealthy.
+
+Suppose the unhealthy threshold is 2.
+Time	Health check response	Target status
+0 sec	200 OK	🟢 Healthy
+30 sec	500 Error	🟢 Healthy
+60 sec	500 Error	🔴 Unhealthy
+ALB normally stops forwarding new application traffic to this instance after the second consecutive failure.
+D. Healthy Threshold
+The number of consecutive successful health checks required to mark an unhealthy target as healthy again.
+
+Suppose the healthy threshold is 5.
+Time	Health check response	Target status
+90 sec	200 OK	🔴 Unhealthy
+120 sec	200 OK	🔴 Unhealthy
+150 sec	200 OK	🔴 Unhealthy
+180 sec	200 OK	🔴 Unhealthy
+210 sec	200 OK	🟢 Healthy
+ALB resumes forwarding application traffic.
+
+Important interview point: A newly registered target needs only one successful initial health check to become healthy. 
+The healthy threshold applies when recovering from an unhealthy state. Elastic Load Balancing
+
+E. Health Check Path
+The application endpoint that ALB requests to determine application health.
+
+Common examples include:
+/
+/health
+/healthz
+/status
+/ready
+/actuator/health
+
+The application must provide the configured endpoint. AWS does not automatically create /health inside your application.
+
+Q1. How do ASG and ALB health checks work together?
+ALB monitors application health and stops routing traffic to unhealthy targets under normal conditions. 
+When ELB health checks are enabled in ASG, the Auto Scaling Group uses the load balancer's health status 
+alongside EC2 health checks to identify and replace unhealthy instances while maintaining desired capacity.
+
+Q2. Do all AWS load balancers use the same health check mechanism?
+No. ALB supports HTTP and HTTPS health checks, NLB and GWLB support TCP, HTTP and HTTPS health checks, 
+while CLB supports TCP, SSL, HTTP and HTTPS health checks.
+
+
+
 
 ### Target Group 
 A Target Group is a logical collection of backend resources registered with AWS Elastic Load Balancing 
@@ -267,6 +332,20 @@ No. EC2 instances are registered directly with a Classic Load Balancer. ALB, NLB
 | **Lambda function**          | Registers a serverless Lambda function to process requests.                                         | ALB |
 | **Application Load Balancer** | Registers an ALB as a target behind an NLB.                                                        | NLB |
 
+
+Important Points to Remember
+- A newly registered target requires only one successful initial health check to become healthy.
+- The ALB continuously performs health checks on registered targets.
+- An unhealthy target is not automatically deregistered by the ALB.
+- Once deregistration is complete, health checks stop.
+- ASG uses ALB health status for instance replacement only when ELB health checks are enabled.
+- The Health Check Grace Period belongs to the ASG, not the ALB.
+- If all registered targets become unhealthy, the ALB can enter fail-open mode and route traffic to unhealthy targets.
+6. Interview-Ready Answer
+An Application Load Balancer continuously monitors registered targets using configurable health checks.
+ It marks targets healthy or unhealthy based on consecutive successful or failed health checks. 
+ When integrated with an Auto Scaling group, the ASG manages instance registration, deregistration, 
+ scaling and replacement, while the ALB manages traffic distribution and target health monitoring.
 
 
 
@@ -348,8 +427,10 @@ Instance Warmup	                   Time required for a newly launched instance t
 
 
 ## What is Health Check Grace Period?
-The Health Check Grace Period is a configurable time period during which an Auto Scaling Group (ASG) 
-allows a newly launched EC2 instance to initialize before replacing it due to failed health checks.
+Health Check Grace Period is the configurable duration after an EC2 instance enters the InService state
+ during which the Auto Scaling Group temporarily ignores health check failures to allow application initialization 
+ and prevent premature instance replacement. The default value in the AWS Management Console is 300 seconds.
+
 
 
 
