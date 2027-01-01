@@ -329,6 +329,30 @@ Authority after performing the required validation checks. It binds an identity,
 | Server certificate required               | Both client and server certificates required |
 | Public websites                           | Banking APIs, microservices and enterprise applications |
 
+#### Autoscalling 
+## auto scalling group
+
+Important ASG Terminologies
+Terminology	Description
+Minimum capacity	                  Minimum desired number of instances allowed.
+Desired capacity	                  Number of instances the ASG attempts to maintain.
+Maximum capacity	                 Maximum desired number of instances allowed.
+Scale Out	                        Adding EC2 instances.
+Scale In	                        Removing EC2 instances.
+Launch Template	                    Defines the configuration of newly launched EC2 instances.
+Scaling Policy                    	Defines when and how to increase or decrease capacity.
+Health Check	                   Identifies unhealthy instances for replacement.
+Health Check Grace Period	       Gives newly launched instances time to initialize before certain health failures trigger replacement.
+Termination Policy	               Determines which instances to terminate during scale-in.
+Instance Warmup	                   Time required for a newly launched instance to stabilize for scaling purposes.
+
+
+## What is Health Check Grace Period?
+The Health Check Grace Period is a configurable time period during which an Auto Scaling Group (ASG) 
+allows a newly launched EC2 instance to initialize before replacing it due to failed health checks.
+
+
+
 
 
 
