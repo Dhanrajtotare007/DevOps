@@ -3,7 +3,7 @@ aws-day04
 EC2
 Dashboard
 - Global View → What resources do I have and where? across globe
-- Events → What scheduled activities will affect my instances? 
+- Events → What scheduled activities will affect my instances?  
 
 ## how to create custome AMI or image in aws
 create instance , install whatever software or dependencies you need.
