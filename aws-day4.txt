@@ -307,6 +307,28 @@ configured routing threshold. By default, this occurs when all registered target
 This mechanism improves the chances of serving requests during temporary or incorrect health check failures.
 
 
+## Trust Store
+Trust Store — Interview-ready answer
+A Trust Store is an AWS Elastic Load Balancing resource that stores trusted Certificate Authority (CA) 
+certificates and optional Certificate Revocation Lists (CRLs). It enables load balancers to verify client
+ certificates using Mutual TLS (mTLS) in verify mode before forwarding requests to backend targets.
+
+
+
+
+# what is digital certificate
+A digital certificate is an electronic identity document issued and digitally signed by a Certificate 
+Authority after performing the required validation checks. It binds an identity, such as a domain name,
+ to a public key and enables authentication and secure communication using TLS.
+ 
+ 
+ | TLS (Standard HTTPS)                     | mTLS |
+|---|---|
+| One-way authentication                   | Two-way authentication |
+| Client verifies server identity           | Both verify each other's identity |
+| Server certificate required               | Both client and server certificates required |
+| Public websites                           | Banking APIs, microservices and enterprise applications |
+
 
 
 
