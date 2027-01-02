@@ -41,7 +41,8 @@ create instance , install whatever software or dependencies you need.
  Zone to avoid insufficient capacity errors during scaling.
  
   
-## An AWS EC2 feature that connects multiple high-performance EC2 instances through a high-speed, low-latency interconnect
+## unltra server
+ An AWS EC2 feature that connects multiple high-performance EC2 instances through a high-speed, low-latency interconnect
  to function as a single powerful computing node for large-scale AI model training and inference.
  
  ## EC2 Capacity Manager: A centralized AWS dashboard that helps monitor, analyze, and optimize EC2 capacity usage across
@@ -101,10 +102,11 @@ A subnet is a logical subdivision of a VPC that defines a range of IP addresses 
  
  Q. how to identify private ip addressess
  1. Private IP address ranges — Memorize these three
-Starting IP	Ending IP	CIDR	Total IP addresses
-10.0.0.0	10.255.255.255	/8	16,777,216
-172.16.0.0	172.31.255.255	/12	1,048,576
-192.168.0.0	192.168.255.255	/16	65,536
+Starting IP  	Ending IP	   CIDR	   Total IP addresses
+10.0.0.0	   10.255.255.255	/8	   16,777,216
+172.16.0.0	   172.31.255.255	/12	   1,048,576
+192.168.0.0	   192.168.255.255	/16	   65,536
+
 These ranges are standardized globally and apply across AWS, Azure, GCP, corporate networks and home networks. 
 rfc-editor.org
 
