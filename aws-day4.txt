@@ -262,19 +262,24 @@ A. Health Check Interval
 How frequently the ALB sends health check requests to each target.
 
 If configured to 30 seconds, it performs checks approximately every 30 seconds.
+
 B. Health Check Timeout
 The maximum time the ALB waits for a health check response.
 
 If configured to 5 seconds and the application takes 8 seconds to respond, that health check fails.
+
+
 C. Unhealthy Threshold
 The number of consecutive failed health checks required to mark a healthy target as unhealthy.
 
 Suppose the unhealthy threshold is 2.
-Time	Health check response	Target status
-0 sec	200 OK	🟢 Healthy
-30 sec	500 Error	🟢 Healthy
-60 sec	500 Error	🔴 Unhealthy
+Time	Health     check response	Target status
+0 sec	200      OK  	                🟢 Healthy
+30 sec	500     Error	                🟢 Healthy
+60 sec	500     Error               	🔴 Unhealthy
 ALB normally stops forwarding new application traffic to this instance after the second consecutive failure.
+
+
 D. Healthy Threshold
 The number of consecutive successful health checks required to mark an unhealthy target as healthy again.
 
